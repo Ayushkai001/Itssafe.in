@@ -43,14 +43,24 @@
   }
 
   /*
-   * Our promise and Company stay exactly as on the live itssafe.in (the user's call,
-   * 2026-12-22): the deck theme stops at their edge. Made in India was in this list too
-   * until the user asked for its type to match "Make it yours". The :where() below keeps
-   * every other rule's specificity where it was.
+   * Our promise and Company keep the live itssafe.in look (the user's call, 2026-12-22):
+   * the deck theme's colours and type sizes stop at their edge. Their font is the page's
+   * Montserrat, though, like the hero and Made in India (asked for later that day). Made in
+   * India was in this list too until the user asked for its type to match "Make it yours".
+   * The :where() below keeps every other rule's specificity where it was.
    */
   main > :where(#promise, #company) {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     color: var(--color-ink);
+  }
+
+  /* Montserrat runs wider than Inter. Their section headings still break where they did in
+     Inter, but the mission and vision quotes need the trim the rest of the page has (a touch
+     smaller, less tightly tracked) to keep their lines. */
+  main > :where(#promise, #company) .t-quote {
+    font-size: calc(var(--fs-quote) * 0.86);
+    letter-spacing: -0.02em;
+    padding-inline-end: 0.02em;
   }
 
   main > :where(:not(#promise, #company)) :focus-visible,

@@ -79,7 +79,8 @@
 
   .mv-card__body {
     margin-top: 20px;
-    max-width: 500px;
+    /* Wide enough for its hand-broken lines in Montserrat (500px was set for Inter). */
+    max-width: 560px;
     color: rgb(255 255 255 / 0.78);
   }
 
@@ -259,7 +260,7 @@
   }
 
   .dpiit-badge__text {
-    font-family: 'Space Grotesk', var(--font-sans), sans-serif;
+    font-family: var(--font-display);
     font-weight: 700;
     font-size: 10px;
     text-transform: uppercase;

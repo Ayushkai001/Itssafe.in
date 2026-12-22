@@ -57,18 +57,6 @@ const PauseIcon = () => (
   </svg>
 );
 
-const ReplayIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-    <path
-      d="M3.3 9a5.7 5.7 0 1 0 1.9-4.25M3.3 2.6v3.2h3.2"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 /**
  * "Our Promise" — Apple-style interactive gallery representing Prevent, Predict,
  * Protect, and Preserve with custom vector watermarks, ambient atmospheric lighting,
@@ -77,15 +65,17 @@ const ReplayIcon = () => (
 export default function OurPromise() {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
+  // Our own scrolls (autoplay, dots, card clicks): where they are heading and when they started.
   const programmatic = useRef(false);
+  const target = useRef(0);
+  const startedAt = useRef(0);
   const settleTimer = useRef(0);
   const reduce = useReducedMotion();
   const inView = useInView(sectionRef, { amount: 0.35 });
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [ended, setEnded] = useState(false);
   const [protectTilt, setProtectTilt] = useState({ rx: 0, ry: 0, tz: 0, active: false });
-  const autoplay = playing && !reduce && inView && !ended;
+  const autoplay = playing && !reduce && inView;
 
   const onProtectMouseMove = useCallback((e) => {
     const card = e.currentTarget;
@@ -113,23 +103,23 @@ export default function OurPromise() {
       const card = track?.children[i];
       if (!card) return;
       const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
-      programmatic.current = true;
-      track.scrollTo({ left: card.offsetLeft - pad, behavior: reduce ? 'auto' : 'smooth' });
+      const left = Math.min(card.offsetLeft - pad, track.scrollWidth - track.clientWidth);
+      if (Math.abs(track.scrollLeft - left) > 2) {
+        programmatic.current = true;
+        target.current = left;
+        startedAt.current = performance.now();
+        track.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
+      }
       setIndex(i);
     },
     [reduce],
   );
 
-  // Auto-advance through pillars when in view
+  // Auto-advance through the pillars while in view, looping from the last back to the first.
   useEffect(() => {
     if (!autoplay) return undefined;
     const t = window.setTimeout(() => {
-      if (index >= PILLARS.length - 1) {
-        setEnded(true);
-        setPlaying(false);
-      } else {
-        scrollToIndex(index + 1);
-      }
+      scrollToIndex((index + 1) % PILLARS.length);
     }, DURATION);
     return () => window.clearTimeout(t);
   }, [autoplay, index, scrollToIndex]);
@@ -151,35 +141,34 @@ export default function OurPromise() {
   };
 
   const onScroll = () => {
-    if (!trackRef.current) return;
+    const track = trackRef.current;
+    if (!track) return;
+    if (programmatic.current) {
+      // Our own scroll: ignore it, however much a smooth scroll stutters, until it has reached its
+      // card (or given up after 1.5 s) and settled. Only then can a scroll be the visitor's.
+      const arrived = Math.abs(track.scrollLeft - target.current) <= 2;
+      if (arrived || performance.now() - startedAt.current > 1500) {
+        window.clearTimeout(settleTimer.current);
+        settleTimer.current = window.setTimeout(() => {
+          programmatic.current = false;
+        }, 200);
+      }
+      return;
+    }
+    // The visitor scrolled the cards: stop autoplay and follow them.
+    setPlaying(false);
+    setIndex(nearestCard());
     window.clearTimeout(settleTimer.current);
     settleTimer.current = window.setTimeout(() => {
-      programmatic.current = false;
       if (trackRef.current) setIndex(nearestCard());
     }, 140);
-    if (programmatic.current) return;
-    setPlaying(false);
-    setEnded(false);
-    setIndex(nearestCard());
   };
 
   useEffect(() => () => window.clearTimeout(settleTimer.current), []);
 
-  const onToggle = () => {
-    if (ended) {
-      setEnded(false);
-      setPlaying(true);
-      scrollToIndex(0);
-      return;
-    }
-    setPlaying((p) => !p);
-  };
+  const onToggle = () => setPlaying((p) => !p);
 
-  const label = ended
-    ? 'Replay our promise'
-    : autoplay || (playing && !reduce)
-      ? 'Pause promise gallery'
-      : 'Play promise gallery';
+  const label = autoplay || (playing && !reduce) ? 'Pause promise gallery' : 'Play promise gallery';
 
   return (
     <section id="promise" ref={sectionRef} className="promise" data-theme="dark" aria-labelledby="promise-title">
@@ -265,7 +254,6 @@ export default function OurPromise() {
               aria-label={`Show ${p.title} pillar`}
               onClick={() => {
                 setPlaying(false);
-                setEnded(false);
                 scrollToIndex(i);
               }}
             >
@@ -282,7 +270,7 @@ export default function OurPromise() {
           ))}
         </div>
         <button type="button" className="promise-play" onClick={onToggle} aria-label={label}>
-          {ended ? <ReplayIcon /> : label.startsWith('Pause') ? <PauseIcon /> : <PlayIcon />}
+          {label.startsWith('Pause') ? <PauseIcon /> : <PlayIcon />}
         </button>
       </div>
     </section>

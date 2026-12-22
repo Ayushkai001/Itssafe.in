@@ -59,11 +59,13 @@
       brightness(1.14) contrast(1.08);
   }
 
+  /* Glow behind the band. Single column: as wide as the card, so it can't push the page past
+     the screen edge (at 140% it made a 375px phone page 418px wide). */
   .closing__halo {
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 140%;
+    width: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
     background: radial-gradient(closest-side, rgb(190 205 225 / 0.22), rgb(190 205 225 / 0.06) 45%, transparent 75%);
@@ -181,6 +183,11 @@
   }
 
   @media (min-width: 1024px) {
+    /* Two columns: the glow spreads past the band's column into the copy, as before. */
+    .closing__halo {
+      width: 140%;
+    }
+
     .closing__card {
       grid-template-columns: minmax(260px, 0.88fr) 1.12fr;
       min-height: 350px;

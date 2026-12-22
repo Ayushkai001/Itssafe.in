@@ -1,13 +1,47 @@
-/* Made in India — the original animation and the four layers */
+/* Made in India — the original animation with its title and label in the left corners, and the
+   four layers */
 @layer components {
   .inside {
-    padding-block: var(--section-pad);
+    /* The video opens the section, so no white band above it. */
+    padding-block: 0 var(--section-pad);
     background: #fff;
     text-align: center;
   }
 
+  /* Both sit in the video's own left corners, a small inset from its edge (not the centred
+     content column, which on a wide screen starts hundreds of pixels in): the title top-left,
+     clear of the sticky product bar that slides over the video's top as the page scrolls, and
+     the label bottom-left (the play/pause button keeps the bottom-right corner). */
+  .inside__head,
+  .inside__foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding-inline: clamp(var(--gutter), 4vw, 72px);
+    z-index: 2;
+    color: #fff;
+    text-align: left;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.45);
+    pointer-events: none;
+  }
+
+  .inside__head {
+    top: calc(var(--local-h) + clamp(20px, 3vh, 32px));
+  }
+
+  .inside__foot {
+    bottom: clamp(24px, 5vh, 48px);
+  }
+
   .inside__head .t-h2 {
-    margin-top: 10px;
+    margin: 0;
+    color: #fff;
+  }
+
+  /* On the black video the label takes the lighter orange used on dark sections (Our promise). */
+  .inside__foot .t-eyebrow {
+    margin: 0;
+    color: #ff8533;
   }
 
   .inside__lead {
@@ -17,8 +51,23 @@
   }
 
   .inside__stage {
+    position: relative;
     width: 100%;
-    margin: 40px auto 0;
+    margin: 0;
+  }
+
+  /* Soft dark washes in the two left corners keep the title and label legible on every frame. */
+  .inside__stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(70% 55% at 0% 0%, rgb(0 0 0 / 0.55), transparent 70%),
+      radial-gradient(70% 40% at 0% 100%, rgb(0 0 0 / 0.6), transparent 70%),
+      linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%, transparent 30%),
+      linear-gradient(0deg, rgb(0 0 0 / 0.45) 0%, transparent 28%);
+    pointer-events: none;
   }
 
   .inside__video {
@@ -108,16 +157,31 @@
     color: var(--color-ember);
   }
 
+  /* The lotus mark (white in its file) takes the icons' colour through a mask, at their height. */
+  .inside-layer__logo {
+    display: block;
+    width: 47px;
+    height: 40px;
+    background-color: var(--color-ember);
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+  }
+
+  /* Same card type as the rest of the themed page ("How it works" moments, founders): ink
+     Montserrat titles with the same tracking, slate regular-weight copy. */
   .inside-layer__title {
     margin-top: 14px;
+    color: var(--pk-ink);
+    letter-spacing: -0.01em;
   }
 
   .inside-layer__copy {
     margin-top: 6px;
-    color: var(--color-ink-muted);
+    color: var(--pk-slate);
     font-size: var(--fs-feature-copy);
-    line-height: 1.4;
-    font-weight: 500;
+    line-height: 1.45;
+    font-weight: 400;
+    text-wrap: pretty;
   }
 
   @media (min-width: 768px) {

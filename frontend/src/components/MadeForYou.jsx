@@ -21,6 +21,24 @@ function Shape({ level = 'normal' }) {
   );
 }
 
+/** The phone's own status icons: signal, Wi-Fi and battery. */
+function StatusIcons() {
+  return (
+    <svg width="64" height="12" viewBox="0 0 64 12" aria-hidden="true">
+      <g fill="currentColor">
+        <rect x="0" y="8" width="3" height="4" rx="0.8" />
+        <rect x="4.5" y="6" width="3" height="6" rx="0.8" />
+        <rect x="9" y="3.5" width="3" height="8.5" rx="0.8" />
+        <rect x="13.5" y="1" width="3" height="11" rx="0.8" />
+        <path d="M29 2.2a9.6 9.6 0 0 1 6.7 2.7l1.2-1.2A11.3 11.3 0 0 0 29 .5a11.3 11.3 0 0 0-7.9 3.2l1.2 1.2A9.6 9.6 0 0 1 29 2.2Zm0 3.4a6.2 6.2 0 0 1 4.3 1.7l1.2-1.2A7.9 7.9 0 0 0 29 3.9a7.9 7.9 0 0 0-5.5 2.2l1.2 1.2A6.2 6.2 0 0 1 29 5.6Zm0 3.4c.7 0 1.4.3 1.9.8L29 11.7l-1.9-1.9c.5-.5 1.2-.8 1.9-.8Z" />
+        <rect x="42.5" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" strokeOpacity="0.45" />
+        <rect x="44.5" y="3" width="11" height="6" rx="1.6" />
+        <path d="M62 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8Z" fillOpacity="0.45" />
+      </g>
+    </svg>
+  );
+}
+
 /** A small trace of the last hour, drawn from the current reading so it changes with the day. */
 function Trace({ value }) {
   const pts = [-7, -4, -6, -2, -5, 1, -1, 3, 0, 2, -1, 0].map((d) => value + d);
@@ -91,48 +109,58 @@ function PhonePreview() {
   return (
     <figure className="phone">
       <div className="cl-phone phone__body">
-        <div className="phone__screen app">
-          <p className="app__bar">
-            <img src={appMark} width="24" height="15" alt="" />
-            <span>Warble AI</span>
-            <span className="app__live">
-              <Shape /> Live
+        <div className="phone__screen">
+          <div className="phone__status" aria-hidden="true">
+            <span className="phone__clock">{hhmm(now)}</span>
+            <span className="phone__island" />
+            <span className="phone__icons">
+              <StatusIcons />
             </span>
-          </p>
-          <p className="app__hello">
-            <Swap id={displayName || 'there'}>Hi {displayName || 'there'}</Swap>
-          </p>
-          <div className="app-status">
-            <p className="app-status__level">
-              <Shape /> Normal <span>since {hhmm(since)}</span>
-            </p>
-            <p className="app-status__head">No fatigue expected in the next 9 minutes</p>
           </div>
-          <div className="app-hour" data-focus={goals.includes('fatigue')}>
-            <p className="app-hour__head">
-              <span>The last hour</span>
-              <span>refreshes every 30 s</span>
+          <div className="app">
+            <p className="app__bar">
+              <img src={appMark} width="24" height="15" alt="" />
+              <span>Warble AI</span>
+              <span className="app__live">
+                <Shape /> Live
+              </span>
             </p>
-            <HourClock key={day ?? 'any'} risk={r.fatigue / 100} alertAt={ALERT_AT.fatigue9 / 100} now={now} seed={r.heart} />
-            <ul className="app-hour__legend" aria-hidden="true">
-              <li>
-                <i className="app-sw app-sw--past" /> Last 50 min
-              </li>
-              <li>
-                <i className="app-sw app-sw--next" /> Next 9 min
-              </li>
-              <li>
-                <i className="app-sw app-sw--thr" /> Alert {ALERT_AT.fatigue9}%
-              </li>
-            </ul>
+            <p className="app__hello">
+              <Swap id={displayName || 'there'}>Hi {displayName || 'there'}</Swap>
+            </p>
+            <div className="app-status">
+              <p className="app-status__level">
+                <Shape /> Normal <span>since {hhmm(since)}</span>
+              </p>
+              <p className="app-status__head">No fatigue expected in the next 9 minutes</p>
+            </div>
+            <div className="app-hour" data-focus={goals.includes('fatigue')}>
+              <p className="app-hour__head">
+                <span>The last hour</span>
+                <span>refreshes every 30 s</span>
+              </p>
+              <HourClock key={day ?? 'any'} risk={r.fatigue / 100} alertAt={ALERT_AT.fatigue9 / 100} now={now} seed={r.heart} />
+              <ul className="app-hour__legend" aria-hidden="true">
+                <li>
+                  <i className="app-sw app-sw--past" /> Last 50 min
+                </li>
+                <li>
+                  <i className="app-sw app-sw--next" /> Next 9 min
+                </li>
+                <li>
+                  <i className="app-sw app-sw--thr" /> Alert {ALERT_AT.fatigue9}%
+                </li>
+              </ul>
+            </div>
+            <Swap id={`${day}-${tiles.join()}`}>
+              <ul className="app-tiles">
+                {tiles.map((k) => (
+                  <Reading key={k} id={k} r={r} focus={goals.includes(k)} />
+                ))}
+              </ul>
+            </Swap>
           </div>
-          <Swap id={`${day}-${tiles.join()}`}>
-            <ul className="app-tiles">
-              {tiles.map((k) => (
-                <Reading key={k} id={k} r={r} focus={goals.includes(k)} />
-              ))}
-            </ul>
-          </Swap>
+          <span className="phone__home" aria-hidden="true" />
         </div>
       </div>
       <figcaption className="phone__caption">The Warble AI app, with sample readings</figcaption>
