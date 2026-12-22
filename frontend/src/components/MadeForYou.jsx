@@ -1,14 +1,16 @@
 import { useId } from 'react';
-import band480 from '../assets/warble/hero-band-480.webp';
+import clasp800 from '../assets/warble/warble-clasp-800.webp';
+import clasp1600 from '../assets/warble/warble-clasp-1600.webp';
+import clasp2400 from '../assets/warble/warble-clasp-2400.webp';
 import Icon from './Icons';
 import Reveal from './Reveal';
-import Sheen from './Sheen';
 import Swap from './you/Swap';
 import { useYou } from './you/context';
+import DayMoments from './you/DayMoments';
 import HourClock from './you/HourClock';
 import { hhmm, useNow } from './you/useNow';
 import appMark from '../assets/brand/warble-app-mark.png';
-import { ALERT_AT, DAYS, DAY_BY_KEY, DEFAULT_READINGS, GOALS } from '../lib/you';
+import { ALERT_AT, DAYS, DAY_BY_KEY, DEFAULT_READINGS, GOALS, dayOrDefault } from '../lib/you';
 
 /** Status shapes from the app: status never relies on colour alone (circle normal, triangle caution). */
 function Shape({ level = 'normal' }) {
@@ -74,7 +76,8 @@ function Reading({ id, r, focus }) {
 /**
  * The Warble AI app (warbleai.in) as it would look for this one visitor: the app's own status card,
  * hour clock and reading tiles, with their name, their kind of day and their priorities first.
- * Readings are samples; the clock runs on the visitor's own time.
+ * Readings are samples; the clock runs on the visitor's own time. The handset is the same one as
+ * in Closer look (`.cl-phone`).
  */
 function PhonePreview() {
   const { displayName, day, goals } = useYou();
@@ -87,48 +90,50 @@ function PhonePreview() {
 
   return (
     <figure className="phone">
-      <div className="phone__screen app">
-        <p className="app__bar">
-          <img src={appMark} width="24" height="15" alt="" />
-          <span>Warble AI</span>
-          <span className="app__live">
-            <Shape /> Live
-          </span>
-        </p>
-        <p className="app__hello">
-          <Swap id={displayName || 'there'}>Hi {displayName || 'there'}</Swap>
-        </p>
-        <div className="app-status">
-          <p className="app-status__level">
-            <Shape /> Normal <span>since {hhmm(since)}</span>
+      <div className="cl-phone phone__body">
+        <div className="phone__screen app">
+          <p className="app__bar">
+            <img src={appMark} width="24" height="15" alt="" />
+            <span>Warble AI</span>
+            <span className="app__live">
+              <Shape /> Live
+            </span>
           </p>
-          <p className="app-status__head">No fatigue expected in the next 9 minutes</p>
-        </div>
-        <div className="app-hour" data-focus={goals.includes('fatigue')}>
-          <p className="app-hour__head">
-            <span>The last hour</span>
-            <span>refreshes every 30 s</span>
+          <p className="app__hello">
+            <Swap id={displayName || 'there'}>Hi {displayName || 'there'}</Swap>
           </p>
-          <HourClock key={day ?? 'any'} risk={r.fatigue / 100} alertAt={ALERT_AT.fatigue9 / 100} now={now} seed={r.heart} />
-          <ul className="app-hour__legend" aria-hidden="true">
-            <li>
-              <i className="app-sw app-sw--past" /> Last 50 min
-            </li>
-            <li>
-              <i className="app-sw app-sw--next" /> Next 9 min
-            </li>
-            <li>
-              <i className="app-sw app-sw--thr" /> Alert {ALERT_AT.fatigue9}%
-            </li>
-          </ul>
+          <div className="app-status">
+            <p className="app-status__level">
+              <Shape /> Normal <span>since {hhmm(since)}</span>
+            </p>
+            <p className="app-status__head">No fatigue expected in the next 9 minutes</p>
+          </div>
+          <div className="app-hour" data-focus={goals.includes('fatigue')}>
+            <p className="app-hour__head">
+              <span>The last hour</span>
+              <span>refreshes every 30 s</span>
+            </p>
+            <HourClock key={day ?? 'any'} risk={r.fatigue / 100} alertAt={ALERT_AT.fatigue9 / 100} now={now} seed={r.heart} />
+            <ul className="app-hour__legend" aria-hidden="true">
+              <li>
+                <i className="app-sw app-sw--past" /> Last 50 min
+              </li>
+              <li>
+                <i className="app-sw app-sw--next" /> Next 9 min
+              </li>
+              <li>
+                <i className="app-sw app-sw--thr" /> Alert {ALERT_AT.fatigue9}%
+              </li>
+            </ul>
+          </div>
+          <Swap id={`${day}-${tiles.join()}`}>
+            <ul className="app-tiles">
+              {tiles.map((k) => (
+                <Reading key={k} id={k} r={r} focus={goals.includes(k)} />
+              ))}
+            </ul>
+          </Swap>
         </div>
-        <Swap id={`${day}-${tiles.join()}`}>
-          <ul className="app-tiles">
-            {tiles.map((k) => (
-              <Reading key={k} id={k} r={r} focus={goals.includes(k)} />
-            ))}
-          </ul>
-        </Swap>
       </div>
       <figcaption className="phone__caption">The Warble AI app, with sample readings</figcaption>
     </figure>
@@ -137,11 +142,13 @@ function PhonePreview() {
 
 /**
  * "Make it yours": one tap on the kind of day you have and the whole page answers; what the app
- * shows first and your name are optional extras.
+ * shows first and your name are optional extras. Below, that same day as four moments, the way
+ * the app would report them.
  */
 export default function MadeForYou() {
   const uid = useId();
   const { name, day, goals, personalised, setName, setDay, toggleGoal, forget } = useYou();
+  const current = dayOrDefault(day);
 
   return (
     <section id="yours" className="yours" data-theme="light" aria-labelledby="yours-title">
@@ -224,18 +231,34 @@ export default function MadeForYou() {
           </Reveal>
 
           <Reveal className="yours__stage" y={36} amount={0.2} delay={0.1}>
-            <Sheen delay={0.3} amount={0.4} />
+            {/* The band up close (studio render of the clasp), in its own wide framing; the phone
+                stands in the render's empty right third. */}
             <img
               className="yours__band"
-              src={band480}
-              width="480"
-              height="678"
+              src={clasp1600}
+              srcSet={`${clasp800} 800w, ${clasp1600} 1600w, ${clasp2400} 2400w`}
+              sizes="(min-width: 1024px) 1400px, 100vw"
+              width="2400"
+              height="1350"
               alt=""
               loading="lazy"
               decoding="async"
             />
             <PhonePreview />
           </Reveal>
+        </div>
+
+        <div className="yours__day">
+          <Reveal as="h3" className="yours__day-title t-mixed">
+            How it works through{' '}
+            <strong>
+              <Swap id={current.key}>{current.phrase}.</Swap>
+            </strong>
+          </Reveal>
+          <Reveal as="p" className="yours__day-lead" delay={0.06}>
+            Four moments from a day like yours, as your phone would show them.
+          </Reveal>
+          <DayMoments day={day} />
         </div>
       </div>
     </section>

@@ -18,8 +18,8 @@ export default function Inside() {
         <Reveal as="p" className="t-eyebrow">
           Made in India
         </Reveal>
-        <Reveal as="h2" id="inside-title" className="t-h2" delay={0.06}>
-          Band , Your Body Loves
+        <Reveal as="h2" id="inside-title" className="t-h2 t-mixed" delay={0.06}>
+          Band, <strong>Your Body Loves</strong>
         </Reveal>
         <Reveal as="p" className="t-lead inside__lead" delay={0.12}>
           {keepCompounds(

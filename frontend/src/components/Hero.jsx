@@ -10,7 +10,7 @@ import Honeycomb from './Honeycomb';
 import { DAY_BY_KEY } from '../lib/you';
 import { EASE, EASE_OUT } from '../lib/motion';
 
-const DEFAULT_SUB = 'Continuous health monitoring, and a warning up to nine minutes before fatigue sets in.';
+const DEFAULT_SUB = 'Expert in physiological Sensing.';
 
 /**
  * The cover of the company pitch, brought to life: the name on the left, a glossy honeycomb on the

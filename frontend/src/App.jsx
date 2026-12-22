@@ -8,7 +8,6 @@ import Hero from './components/Hero';
 import Highlights from './components/Highlights';
 import MadeForYou from './components/MadeForYou';
 import CloserLook from './components/CloserLook';
-import YourDay from './components/YourDay';
 import Physiology from './components/Physiology';
 import Intelligence from './components/Intelligence';
 import Inside from './components/Inside';
@@ -36,7 +35,6 @@ export default function App() {
             <MadeForYou />
             {/* <Highlights /> */}
             <CloserLook />
-            <YourDay />
             {/* <Physiology />
             <Intelligence /> */}
             <OurPromise />

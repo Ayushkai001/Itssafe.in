@@ -43,22 +43,23 @@
   }
 
   /*
-   * Made in India, Our promise and Company stay exactly as on the live itssafe.in
-   * (the user's call, 2026-12-22): the deck theme stops at their edge. The :where()
-   * below keeps every other rule's specificity where it was.
+   * Our promise and Company stay exactly as on the live itssafe.in (the user's call,
+   * 2026-12-22): the deck theme stops at their edge. Made in India was in this list too
+   * until the user asked for its type to match "Make it yours". The :where() below keeps
+   * every other rule's specificity where it was.
    */
-  main > :where(#inside, #promise, #company) {
+  main > :where(#promise, #company) {
     font-family: var(--font-sans);
     color: var(--color-ink);
   }
 
-  main > :where(:not(#inside, #promise, #company)) :focus-visible,
+  main > :where(:not(#promise, #company)) :focus-visible,
   .sheet :focus-visible {
     outline-color: var(--pk-blue);
   }
 
   /* ── Type ───────────────────────────────────────────────────────────── */
-  main > :where(:not(#inside, #promise, #company)) .t-eyebrow {
+  main > :where(:not(#promise, #company)) .t-eyebrow {
     color: var(--pk-burnt);
     font-size: clamp(14px, 1.35vw, 19px);
     line-height: 1.2;
@@ -68,22 +69,22 @@
   }
 
   /* Montserrat runs wider than Inter: the same sizes, set a touch smaller. */
-  main > :where(:not(#inside, #promise, #company)) .t-h2 {
+  main > :where(:not(#promise, #company)) .t-h2 {
     font-size: calc(var(--fs-h2) * 0.86);
     letter-spacing: -0.02em;
   }
 
-  main > :where(:not(#inside, #promise, #company)) .t-section-title {
+  main > :where(:not(#promise, #company)) .t-section-title {
     font-size: calc(var(--fs-section-title) * 0.9);
     letter-spacing: -0.02em;
   }
 
-  main > :where(:not(#inside, #promise, #company)) .t-quote {
+  main > :where(:not(#promise, #company)) .t-quote {
     font-size: calc(var(--fs-quote) * 0.86);
     letter-spacing: -0.02em;
   }
 
-  main > :where(:not(#inside, #promise, #company)) .t-lead {
+  main > :where(:not(#promise, #company)) .t-lead {
     color: var(--pk-slate);
     font-size: calc(var(--fs-lead) * 0.88);
     line-height: 1.35;
@@ -139,7 +140,7 @@
     transform: translateX(120%);
   }
 
-  main > :where(:not(#inside, #promise, #company)) .link {
+  main > :where(:not(#promise, #company)) .link {
     color: var(--pk-blue);
     font-weight: 600;
   }

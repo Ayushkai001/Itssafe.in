@@ -200,38 +200,42 @@
     color: var(--pk-ink);
   }
 
-  /* ── Stage: ink glass with the band and the phone ───────────────────── */
+  /*
+   * ── Stage: the band render on its own black, the phone in front ─────
+   * Small screens: the whole render as a banner (16:9), the phone rising out of its lower edge.
+   */
   .yours__stage {
     position: relative;
     display: grid;
     place-items: center;
-    min-height: 600px;
-    padding: 40px 20px 32px;
+    padding: calc(56.25% - 36px) 20px 32px;
     overflow: hidden;
     border-radius: 24px;
     background:
-      radial-gradient(60% 55% at 70% 40%, rgb(150 175 210 / 0.22), transparent 70%),
-      var(--gloss-ink);
+      radial-gradient(60% 45% at 50% 70%, rgb(150 175 210 / 0.14), transparent 70%),
+      linear-gradient(170deg, #14171d 0%, #050608 55%);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.08),
       var(--shadow-ink);
     isolation: isolate;
   }
 
+  /* The clasp render, never cropped tighter than its own 16:9 frame allows. */
   .yours__band {
     position: absolute;
-    left: -36px;
-    bottom: -40px;
+    top: 0;
+    left: 0;
     z-index: 0;
-    width: 210px;
+    width: 100%;
     height: auto;
-    rotate: 14deg;
-    opacity: 0.9;
-    filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.55));
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 0% 50%;
+    mask-image: linear-gradient(180deg, #000 70%, transparent);
     pointer-events: none;
   }
 
-  /* ── Phone ──────────────────────────────────────────────────────────── */
+  /* ── Phone: Closer look's handset (.cl-phone), sized to the app ───── */
   .phone {
     position: relative;
     z-index: 1;
@@ -239,17 +243,19 @@
     margin: 0;
   }
 
+  .yours .phone__body {
+    width: 100%;
+    height: auto;
+    /* A fine light rim keeps the dark handset clear of the black panel. */
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.16),
+      0 40px 80px -30px rgb(0 0 0 / 0.9);
+  }
+
   .phone__screen {
     position: relative;
     overflow: hidden;
-    padding: 26px 14px 16px;
-    border: 10px solid #07090d;
-    border-radius: 44px;
-    background: var(--pk-panel);
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.14),
-      0 40px 70px -30px rgb(0 0 0 / 0.9),
-      0 0 60px -14px rgb(170 195 230 / 0.35);
+    border-radius: 40px;
   }
 
   /* Glass: a diagonal reflection across the screen. */
@@ -652,14 +658,44 @@
   }
 
   .phone__caption {
-    margin-top: 14px;
-    color: rgb(255 255 255 / 0.6);
+    width: fit-content;
+    margin: 16px auto 0;
+    padding: 4px 12px;
+    border-radius: 980px;
+    background: rgb(255 255 255 / 0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--pk-slate);
     font-size: 12px;
     font-weight: 500;
     text-align: center;
   }
 
+  /* ── The same day as four moments, below the answers and the phone ── */
+  .yours__day {
+    margin-top: 72px;
+  }
+
+  .yours__day-title {
+    color: var(--pk-ink);
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .yours__day-lead {
+    max-width: 640px;
+    margin-top: 12px;
+    color: var(--pk-slate);
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.4;
+  }
+
   @media (min-width: 768px) {
+    .yours__day {
+      margin-top: 96px;
+    }
+
     .yours__grid {
       margin-top: 56px;
     }
@@ -668,29 +704,42 @@
       padding: 40px;
     }
 
-    .yours__band {
-      left: 2%;
-      bottom: -30px;
-      width: 260px;
-    }
   }
 
+  /*
+   * Desktop: the answers as one wide card, then a wide stage. The render fills the stage at its
+   * own framing (sensors left, clasp centre) and the phone stands in its empty right third.
+   */
   @media (min-width: 1024px) {
     .yours__grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
       gap: 20px;
     }
 
     .yours__form {
-      padding: 48px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      column-gap: 56px;
+      row-gap: 28px;
+      padding: 40px 48px;
+    }
+
+    /* Kind of day down the left; what to show first, name and "forget" down the right. */
+    .yours__form > :first-child {
+      grid-row: span 3;
     }
 
     .yours__stage {
-      min-height: 640px;
+      justify-items: end;
+      min-height: 760px;
+      padding: 44px 7% 32px 20px;
+      background:
+        radial-gradient(40% 55% at 78% 50%, rgb(150 175 210 / 0.16), transparent 70%),
+        #050608;
     }
 
-    .phone {
-      margin-left: 22%;
+    .yours__band {
+      height: 100%;
+      aspect-ratio: auto;
+      mask-image: none;
     }
   }
 }

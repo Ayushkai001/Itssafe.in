@@ -1,32 +1,12 @@
-/* "A day with Warble": four moments on a line, each with the app notice it would send */
+/* The day's four moments, inside "Make it yours": a line of the day, each moment with the app notice it sends */
 @layer components {
-  .day {
-    padding-block: var(--section-pad);
-    background: var(--pk-paper);
-  }
-
-  .day__head .t-h2 {
-    margin-top: 10px;
-  }
-
-  .day__lead {
-    max-width: 640px;
-    margin-top: 16px;
-  }
-
-  .day__chips {
-    margin-top: 28px;
-  }
-
   .day__stage {
     position: relative;
-    margin-top: 36px;
+    margin-top: 32px;
     padding: 32px 20px 24px;
     border: 1px solid var(--pk-line);
     border-radius: var(--radius-tile);
-    background:
-      radial-gradient(70% 60% at 100% 0%, rgb(255 255 255 / 0.9), transparent 70%),
-      var(--pk-panel);
+    background: var(--gloss-white);
     box-shadow:
       inset 0 1px 0 #fff,
       var(--shadow-soft);
@@ -68,7 +48,8 @@
     border: 3px solid var(--pk-green);
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 0 0 4px var(--pk-panel);
+    /* Masks the line under the dot, in the card's own white. */
+    box-shadow: 0 0 0 4px #fff;
   }
 
   .day-moment[data-tone="caution"] .day-moment__dot {
@@ -121,7 +102,7 @@
 
   @media (min-width: 768px) {
     .day__stage {
-      margin-top: 48px;
+      margin-top: 40px;
       padding: 40px 36px 28px;
     }
 
@@ -147,7 +128,7 @@
   /* Desktop: the whole day on one line, left to right. */
   @media (min-width: 1024px) {
     .day__stage {
-      margin-top: 56px;
+      margin-top: 44px;
       padding: 48px 40px 32px;
     }
 
