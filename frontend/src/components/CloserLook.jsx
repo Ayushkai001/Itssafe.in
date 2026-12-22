@@ -10,15 +10,18 @@ import { useNow } from './you/useNow';
 import { keepCompounds } from '../lib/text';
 import { dayOrDefault } from '../lib/you';
 
+/** Always first, and open by default. */
+const LEAD = 'Predictive';
+
 const ITEMS = [
-  // {
-  //   id: 'design',
-  //   label: 'Design',
-  //   text: 'Hexagonal-vent loop band in bold orange, with a rugged, minimal case.',
-  //   img: { src: band800, srcSet: `${band480} 480w, ${band800} 800w`, w: 800, h: 1129 },
-  //   fit: 'band',
-  //   alt: 'Warble AI, three-quarter view of the module and orange loop band',
-  // },
+  {
+    id: 'Predictive',
+    label: 'Predictive',
+    text: 'Knows you’re tiring up to nine minutes before you feel it. Our own AI, built for India and trained over crores of data windows.',
+    // Not a picture: the alert itself, as it would reach the visitor's phone on a day like theirs.
+    visual: 'alert',
+    goals: ['fatigue'],
+  },
   {
     id: 'physiology',
     label: 'Physiology',
@@ -38,14 +41,6 @@ const ITEMS = [
     goals: ['heart', 'oxygen', 'skin'],
   },
   {
-    id: 'Predictive',
-    label: 'Predictive',
-    text: 'Knows you’re tiring up to nine minutes before you feel it. Our own AI, built for India and trained over crores of data windows.',
-    // Not a picture: the alert itself, as it would reach the visitor's phone on a day like theirs.
-    visual: 'alert',
-    goals: ['fatigue'],
-  },
-  {
     id: 'water',
     label: 'Water resistance',
     text: 'Light enough to forget you’re wearing it, tough enough to trust. Water-resistant, built for the moments that push back.',
@@ -55,14 +50,6 @@ const ITEMS = [
     goals: [],
     days: ['outdoor', 'sport'],
   },
-  // {
-  //   id: 'inside',
-  //   label: 'Inside',
-  //   text: 'Embedded systems, custom-designed PCB boards and proprietary AI architecture, all developed in-house in India.',
-  //   img: { src: exploded1600, srcSet: `${exploded800} 800w, ${exploded1600} 1600w`, w: 1600, h: 900 },
-  //   fit: 'wide',
-  //   alt: 'Exploded view of Warble AI: cover, circuit board and base above the band',
-  // },
 ];
 
 /** "3:40 pm" → minutes since midnight. */
@@ -110,20 +97,23 @@ function relevance(item, goals, day) {
 }
 
 /**
- * "Take a closer look." — pick a detail and the product view crossfades to it. The details a
- * visitor said matter to them come first.
+ * "Take a closer look." — pick a detail and the product view crossfades to it. Predictive always
+ * leads and is open by default; the details a visitor said matter to them come next.
  */
 export default function CloserLook() {
   const [active, setActive] = useState(0);
   const { openViewer } = useViewer3D();
   const { goals, day } = useYou();
-  const items = useMemo(
+  const items = useMemo(() => {
+    const lead = ITEMS.filter((it) => it.id === LEAD);
     // Stable sort: equal scores keep their original order.
-    () => [...ITEMS].sort((a, b) => relevance(b, goals, day) - relevance(a, goals, day)),
-    [goals, day],
-  );
+    const rest = ITEMS.filter((it) => it.id !== LEAD).sort(
+      (a, b) => relevance(b, goals, day) - relevance(a, goals, day),
+    );
+    return [...lead, ...rest];
+  }, [goals, day]);
 
-  // When the order changes, open the detail that now leads.
+  // When the order changes, go back to the lead (Predictive).
   const orderKey = items.map((it) => it.id).join();
   const [shownOrder, setShownOrder] = useState(orderKey);
   if (shownOrder !== orderKey) {

@@ -11,9 +11,6 @@ export default function Team() {
   return (
     <section id="team" className="team" data-theme="light" aria-labelledby="team-title">
       <div className="wrap-wide">
-        <Reveal as="p" className="t-eyebrow">
-          Team
-        </Reveal>
         <Reveal as="h2" id="team-title" className="t-h2 team__title" delay={0.06}>
           Founders.
         </Reveal>
@@ -27,7 +24,7 @@ export default function Team() {
                 </div>
                 <p className="founder__name">{f.name}</p>
                 <p className="founder__role">{f.role}</p>
-                <p className="founder__focus">{f.focus}</p>
+                {/* <p className="founder__focus">{f.focus}</p> */}
               </Reveal>
             ))}
           </ul>

@@ -1,5 +1,5 @@
 import { m, useReducedMotion } from 'framer-motion';
-import Icon from '../Icons';
+import appMark from '../../assets/brand/warble-app-mark.png';
 
 /**
  * One notification from the Warble AI app on the wearer's phone. The band itself has no screen,
@@ -20,7 +20,7 @@ export default function AppNotice({ tone = 'ok', title, body, buzz = false, when
   return (
     <m.div className="notice" data-tone={tone} {...shake}>
       <span className="notice__icon" aria-hidden="true">
-        <Icon name="watchPulse" strokeWidth={2} />
+        <img src={appMark} alt="" width="192" height="120" decoding="async" />
       </span>
       <span className="notice__body">
         <span className="notice__meta">

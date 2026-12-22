@@ -2,7 +2,7 @@
 @layer components {
   /* ── Company (focus + mission/vision) ───────────────────────────────────── */
   .company {
-    background: var(--pk-paper);
+    background: #fff;
     padding-block: 80px var(--gutter);
   }
 
@@ -17,6 +17,7 @@
   .company__intro .t-lead {
     margin: 16px auto 0;
     max-width: 800px;
+    color: var(--color-ink-muted);
   }
 
   .company__intro .link {
@@ -38,22 +39,23 @@
     padding: 72px 24px;
     border-radius: var(--radius-tile);
     background:
-      radial-gradient(ellipse 80% 60% at 50% 115%, rgb(150 175 210 / 0.18) 0%, transparent 65%),
-      var(--gloss-ink);
+      radial-gradient(ellipse 90% 70% at 20% -10%, rgb(0 200 220 / 0.32) 0%, transparent 60%),
+      radial-gradient(ellipse 90% 70% at 80% 110%, rgb(110 215 50 / 0.28) 0%, transparent 60%),
+      linear-gradient(145deg, #023847 0%, #034b4e 48%, #073828 100%);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.12),
-      var(--shadow-ink);
-    border: 1px solid rgb(255 255 255 / 0.08);
+      0 20px 50px -15px rgb(2 56 71 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.16);
+    border: 1px solid rgb(0 214 213 / 0.22);
     color: #fff;
     text-align: center;
     overflow: hidden;
   }
 
   .mv-card .t-tile-eyebrow {
-    color: #aab3c0;
+    color: #6ee7b7;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
   }
 
@@ -62,10 +64,9 @@
     color: #fff;
   }
 
-  /* Polished silver, like the band's case catching the light. */
   .mv-card__accent {
     display: block;
-    background: linear-gradient(100deg, #ffffff 0%, #c9d0da 45%, #f4f6f8 70%, #9aa4b2 100%);
+    background: linear-gradient(90deg, #67e8f9, #a7f3d0);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -78,43 +79,19 @@
 
   .mv-card__body {
     margin-top: 20px;
-    max-width: 580px;
+    max-width: 500px;
     color: rgb(255 255 255 / 0.78);
   }
 
-  /* Vision: the deck's grey panel, lit from the top */
   .mv-card--vision {
     background:
-      radial-gradient(90% 70% at 0% 0%, rgb(255 255 255 / 0.9), transparent 60%),
-      linear-gradient(165deg, #ffffff 0%, var(--pk-panel) 55%, #e4e7ec 100%);
+      radial-gradient(ellipse 90% 70% at 80% -10%, rgb(110 215 50 / 0.28) 0%, transparent 60%),
+      radial-gradient(ellipse 90% 70% at 20% 110%, rgb(0 200 220 / 0.32) 0%, transparent 60%),
+      linear-gradient(145deg, #073828 0%, #034b4e 52%, #023847 100%);
     box-shadow:
-      inset 0 1px 0 #fff,
-      var(--shadow-soft);
-    border: 1px solid var(--pk-line);
-    color: var(--pk-ink);
-  }
-
-  .mv-card--vision .t-tile-eyebrow {
-    color: var(--pk-burnt);
-  }
-
-  .mv-card--vision .mv-card__title {
-    color: var(--pk-ink);
-  }
-
-  .mv-card--vision .mv-card__body {
-    color: var(--pk-slate);
-  }
-
-  .mv-card--vision .mv-card__watermark-img--graphic {
-    opacity: 0.1;
-    mix-blend-mode: luminosity;
-    filter: grayscale(1) drop-shadow(0 0 24px rgb(17 21 29 / 0.15));
-  }
-
-  .mv-card.mv-card--vision:hover .mv-card__watermark-img--graphic {
-    opacity: 0.16;
-    filter: grayscale(1) drop-shadow(0 0 30px rgb(17 21 29 / 0.2));
+      0 20px 50px -15px rgb(7 56 40 / 0.35),
+      inset 0 1px 0 rgb(255 255 255 / 0.16);
+    border: 1px solid rgb(110 215 50 / 0.22);
   }
 
   .mv-card--vision .mv-card__title {
@@ -124,11 +101,6 @@
   .mv-card > * {
     position: relative;
     z-index: 2;
-  }
-
-  .mv-card > .sheen {
-    position: absolute;
-    z-index: 3;
   }
 
   .mv-card__watermark {

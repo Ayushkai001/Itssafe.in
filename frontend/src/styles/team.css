@@ -39,9 +39,23 @@
     aspect-ratio: 1;
     padding: 5px;
     border-radius: 50%;
-    /* A polished metal ring: brighter where the light catches it. */
-    background: conic-gradient(from 200deg, #f4f6f8, #aeb6c2, #5b6474, #c9d0da, #f4f6f8);
-    box-shadow: 0 18px 36px -20px rgb(17 21 29 / 0.45);
+    /*
+     * The ITSSAFE logo's colours: deep blue at the base rising through teal and green to lime
+     * at the top, mirrored on both sides like the leaves, with a soft highlight for gloss.
+     */
+    background:
+      radial-gradient(circle at 30% 12%, rgb(255 255 255 / 0.5), transparent 42%),
+      conic-gradient(
+        from 180deg,
+        #0e4470 0deg,
+        #2a5f66 65deg,
+        #6f9e45 125deg,
+        #9ec641 180deg,
+        #6f9e45 235deg,
+        #2a5f66 295deg,
+        #0e4470 360deg
+      );
+    box-shadow: 0 18px 36px -20px rgb(14 68 112 / 0.5);
     isolation: isolate;
   }
 
