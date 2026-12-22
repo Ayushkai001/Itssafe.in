@@ -2,11 +2,20 @@ import { useState, useRef, useCallback } from 'react';
 import cutout from '../assets/warble/band.png';
 import Reveal from './Reveal';
 import { useContact } from './contact/context';
+import Sheen from './Sheen';
+import Swap from './you/Swap';
+import { useYou } from './you/context';
+import { DAY_BY_KEY } from '../lib/you';
+
+const DEFAULT_SUB = 'Continuous health monitoring and early alerts, on your wrist.';
 
 export default function Closing() {
   const { openContact } = useContact();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, tz: 0, scale: 1, active: false });
   const cardRef = useRef(null);
+  const { displayName, day } = useYou();
+  const title = displayName ? `${displayName}, your Warble AI is ready.` : 'Get Warble AI';
+  const sub = DAY_BY_KEY[day]?.closing ?? DEFAULT_SUB;
 
   const handleMouseMove = useCallback((e) => {
     if (!cardRef.current) return;
@@ -29,7 +38,7 @@ export default function Closing() {
   }, []);
 
   return (
-    <section id="meet" className="closing" data-theme="dark" aria-labelledby="meet-title">
+    <section id="meet" className="closing" data-theme="light" aria-labelledby="meet-title">
       <Reveal y={56} amount={0.2} className="wrap-wide">
         <div
           ref={cardRef}
@@ -37,6 +46,9 @@ export default function Closing() {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
+          <span className="closing__shine" aria-hidden="true">
+            <Sheen delay={0.3} amount={0.5} />
+          </span>
           <div className="closing__visual" aria-hidden="true">
             <span className="closing__halo" />
             <img
@@ -59,12 +71,14 @@ export default function Closing() {
           <div className="closing__copy">
             <div className="closing__badge">
               <span className="closing__badge-dot" />
-              <span>Warble AI</span>
+              <span>{displayName ? `Made for ${displayName}` : 'Warble AI'}</span>
             </div>
             <h2 id="meet-title" className="t-h2 closing__title">
-              Get Warble AI
+              <Swap id={title}>{title}</Swap>
             </h2>
-            <p className="t-lead closing__sub">The health band that never stops watching over you.</p>
+            <p className="t-lead closing__sub">
+              <Swap id={day ?? 'default'}>{sub}</Swap>
+            </p>
             <div className="actions closing__actions">
               <button type="button" className="btn closing__cta" onClick={openContact}>
                 Get in touch

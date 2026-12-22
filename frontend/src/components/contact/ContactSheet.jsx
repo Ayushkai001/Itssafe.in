@@ -2,19 +2,17 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { EASE_OUT } from '../../lib/motion';
+import { useYou } from '../you/context';
+import { describeAnswers } from '../../lib/you';
 
 const ENDPOINT = 'https://formspree.io/f/mgodeozn';
-const EMPTY = { name: '', designation: '', organization: '', email: '', phone: '', industry: '', message: '' };
-const INDUSTRIES = ['Mining', 'Oil & Gas / Energy', 'Construction', 'Heavy industrial', 'Other'];
+const EMPTY = { name: '', email: '', phone: '', message: '' };
 
 function validate(v) {
   const e = {};
-  if (!v.name.trim()) e.name = 'Enter your full name.';
-  if (!v.designation.trim()) e.designation = 'Enter your designation.';
-  if (!v.organization.trim()) e.organization = 'Enter your organization.';
+  if (!v.name.trim()) e.name = 'Enter your name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Enter a valid email address.';
   if ((v.phone.match(/\d/g) || []).length < 7 || /[^\d\s()+-]/.test(v.phone)) e.phone = 'Enter a valid phone number.';
-  if (!v.industry) e.industry = 'Choose your industry.';
   return e;
 }
 
@@ -25,6 +23,16 @@ export default function ContactSheet({ open, onClose }) {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
+  const [share, setShare] = useState(false);
+  const { displayName, day, goals } = useYou();
+  const answers = describeAnswers(day, goals);
+
+  // Each time the sheet opens, start the name with the one the visitor gave Warble on this page.
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open && !values.name && displayName) setValues((v) => ({ ...v, name: displayName }));
+  }
 
   // Lock page scroll, close on Escape, and manage focus while the sheet is open.
   useEffect(() => {
@@ -55,6 +63,7 @@ export default function ContactSheet({ open, onClose }) {
   const reset = () => {
     setValues(EMPTY);
     setErrors({});
+    setShare(false);
     setStatus('idle');
   };
 
@@ -76,13 +85,12 @@ export default function ContactSheet({ open, onClose }) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: values.name.trim(),
-          designation: values.designation.trim(),
-          organization: values.organization.trim(),
           email: values.email.trim(),
           phone: values.phone.trim(),
-          industry: values.industry,
           message: values.message.trim(),
-          _subject: `Warble AI inquiry — ${values.organization.trim()}`,
+          // Only when the visitor ticks the box: their answers otherwise never leave this device.
+          ...(share && answers ? { about_me: answers } : {}),
+          _subject: `Warble AI inquiry — ${values.name.trim()}`,
           _gotcha: honeypot,
         }),
       });
@@ -172,10 +180,10 @@ export default function ContactSheet({ open, onClose }) {
                     </svg>
                   </div>
                   <h2 id={`${uid}-title`} className="sheet__title mt-6">
-                    Thank you.
+                    {displayName ? `Thank you, ${displayName}.` : 'Thank you.'}
                   </h2>
                   <p id={`${uid}-intro`} className="sheet__intro mx-auto max-w-md">
-                    Your interest in Warble AI has been received. Our team will get back to you within 48 business hours.
+                    We’ve got your message and will get back to you within 48 business hours.
                   </p>
                   <button type="button" className="btn mt-8" onClick={onClose}>
                     Done
@@ -185,47 +193,17 @@ export default function ContactSheet({ open, onClose }) {
                 <>
                   <p className="t-tile-eyebrow">Get in touch</p>
                   <h2 id={`${uid}-title`} className="sheet__title">
-                    Bring Warble&nbsp;AI to your site.
+                    {displayName ? `Hi ${displayName}, let’s talk.` : 'Let’s talk.'}
                   </h2>
                   <p id={`${uid}-intro`} className="sheet__intro">
-                    Tell us about your organisation and requirements. We’ll reach out within 48 business hours.
+                    Questions, or ready for a Warble&nbsp;AI of your own? Leave your details and we’ll get back to you
+                    within 48 business hours.
                   </p>
 
                   <form className="form" onSubmit={onSubmit} noValidate>
-                    {field('name', 'Full name', { autoComplete: 'name', ref: firstFieldRef })}
-                    {field('designation', 'Designation', { autoComplete: 'organization-title' })}
-                    {field('organization', 'Organization', { autoComplete: 'organization' })}
-                    {field('email', 'Work email', { type: 'email', autoComplete: 'email', inputMode: 'email' })}
+                    {field('name', 'Your name', { autoComplete: 'name', ref: firstFieldRef, full: true })}
+                    {field('email', 'Email', { type: 'email', autoComplete: 'email', inputMode: 'email' })}
                     {field('phone', 'Phone number', { type: 'tel', autoComplete: 'tel', inputMode: 'tel' })}
-
-                    <div className="field" data-invalid={errors.industry ? 'true' : undefined}>
-                      <select
-                        id={`${uid}-industry`}
-                        name="industry"
-                        className="field__control"
-                        value={values.industry}
-                        onChange={set('industry')}
-                        data-filled={values.industry ? 'true' : undefined}
-                        aria-invalid={errors.industry ? true : undefined}
-                        aria-describedby={errors.industry ? `${uid}-industry-error` : undefined}
-                        required
-                      >
-                        <option value="" disabled hidden />
-                        {INDUSTRIES.map((i) => (
-                          <option key={i} value={i}>
-                            {i}
-                          </option>
-                        ))}
-                      </select>
-                      <label htmlFor={`${uid}-industry`} className="field__label">
-                        Industry
-                      </label>
-                      {errors.industry ? (
-                        <p id={`${uid}-industry-error`} className="field__error">
-                          {errors.industry}
-                        </p>
-                      ) : null}
-                    </div>
 
                     <div className="field field--full">
                       <textarea
@@ -238,9 +216,23 @@ export default function ContactSheet({ open, onClose }) {
                         onChange={set('message')}
                       />
                       <label htmlFor={`${uid}-message`} className="field__label">
-                        Message or requirements (optional)
+                        What would you like to know? (optional)
                       </label>
                     </div>
+
+                    {answers ? (
+                      <label className="form__share field--full" htmlFor={`${uid}-share`}>
+                        <input
+                          id={`${uid}-share`}
+                          type="checkbox"
+                          checked={share}
+                          onChange={(e) => setShare(e.target.checked)}
+                        />
+                        <span>
+                          Also send what I told Warble on this page: <strong>{answers}</strong>
+                        </span>
+                      </label>
+                    ) : null}
 
                     <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
@@ -255,9 +247,9 @@ export default function ContactSheet({ open, onClose }) {
                         </p>
                       ) : null}
                       <button type="submit" className="btn form__submit" disabled={status === 'sending'}>
-                        {status === 'sending' ? <span className="spinner" aria-label="Sending" /> : 'Send inquiry'}
+                        {status === 'sending' ? <span className="spinner" aria-label="Sending" /> : 'Send'}
                       </button>
-                      <p className="form__note">We use your details only to respond to this inquiry.</p>
+                      <p className="form__note">We use your details only to reply to you.</p>
                     </div>
                   </form>
                 </>

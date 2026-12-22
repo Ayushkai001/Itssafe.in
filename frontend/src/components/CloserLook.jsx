@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import band480 from '../assets/warble/hero-band-480.webp';
-import band800 from '../assets/warble/hero-band-800.webp';
+import { useMemo, useState } from 'react';
 import splash from '../assets/warble/splash-band.png';
 import sensorImg from '../assets/warble/sensor.png';
-import AI from '../assets/warble/AI.png';
-import exploded1600 from '../assets/warble/exploded-1600.webp';
 import Physiology from '../assets/warble/physiology.png';
 import { useViewer3D } from './viewer3d/context';
+import { useYou } from './you/context';
 import Reveal from './Reveal';
+import AppNotice from './you/AppNotice';
+import { useNow } from './you/useNow';
 import { keepCompounds } from '../lib/text';
+import { dayOrDefault } from '../lib/you';
 
 const ITEMS = [
   // {
@@ -22,34 +22,38 @@ const ITEMS = [
   {
     id: 'physiology',
     label: 'Physiology',
-    text: 'Expert in physiological understanding.',
+    text: 'Reads your heart and oxygen continuously, and understands what the signals mean for you.',
     img: { src: Physiology, w: 1070, h: 908 },
     fit: 'physiology',
     alt: 'Physiological signals: ECG, RPW, EMG, and FMG fused monitoring',
+    goals: ['heart', 'oxygen', 'skin'],
   },
   {
     id: 'sensors',
     label: 'Sensors',
-    text: 'Capturing precise, real-time data with our own PCB board for reliable monitoring and prediction.',
+    text: 'Our own sensors, on a circuit board we designed, read your body in real time.',
     img: { src: sensorImg, w: 1110, h: 1320 },
     fit: 'sensor',
     alt: 'Custom in-house Warble AI PCB board with sensors',
+    goals: ['heart', 'oxygen', 'skin'],
   },
   {
     id: 'Predictive',
     label: 'Predictive',
-    text: 'Custom developed AI architecture and model for India and Indians trained over crores of data windows.',
-    img: { src: AI, srcSet: `${AI} 480w, ${AI} 800w`, w: 800, h: 1129 },
-    fit: 'AI',
-    alt: 'AI model trained over crores of data windows ',
+    text: 'Knows you’re tiring up to nine minutes before you feel it. Our own AI, built for India and trained over crores of data windows.',
+    // Not a picture: the alert itself, as it would reach the visitor's phone on a day like theirs.
+    visual: 'alert',
+    goals: ['fatigue'],
   },
   {
     id: 'water',
     label: 'Water resistance',
-    text: 'Light enough to forget, tough enough to trust. Water-resistant, built for the moments that push back.',
+    text: 'Light enough to forget you’re wearing it, tough enough to trust. Water-resistant, built for the moments that push back.',
     img: { src: splash, w: 600, h: 623 },
     fit: 'splash',
     alt: 'Warble AI splashing into water',
+    goals: [],
+    days: ['outdoor', 'sport'],
   },
   // {
   //   id: 'inside',
@@ -61,17 +65,78 @@ const ITEMS = [
   // },
 ];
 
-/** "Take a closer look." — pick a detail and the product view crossfades to it. */
+/** "3:40 pm" → minutes since midnight. */
+const minutesOf = (time) => {
+  const [, h, m, ap] = time.match(/(\d+):(\d+)\s*(am|pm)/i);
+  return ((+h % 12) + (ap.toLowerCase() === 'pm' ? 12 : 0)) * 60 + +m;
+};
+
+/** "7h ago" / "40m ago", the way a lock screen dates an older notice. */
+const ago = (min) => (min >= 60 ? `${Math.round(min / 60)}h ago` : `${min}m ago`);
+
+/**
+ * The forecast as it reaches the visitor's phone: their day's buzz alert over an earlier, calmer
+ * notice, on a lock screen showing the visitor's own time and date.
+ */
+function AlertPhone({ day }) {
+  const now = useNow();
+  const { moments } = dayOrDefault(day);
+  const alert = moments.find((mo) => mo.buzz) ?? moments[0];
+  const earlier = moments[0];
+  const time = new Date(now).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[ap]\.?m\.?$/i, '');
+  const date = new Date(now).toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
+  return (
+    <div className="cl-phone">
+      <div className="cl-phone__screen">
+        <p className="cl-phone__time">{time}</p>
+        <p className="cl-phone__date">{date}</p>
+        <div className="cl-phone__stack">
+          <AppNotice tone={alert.tone} title={alert.notice.title} body={alert.notice.body} buzz />
+          <AppNotice
+            tone={earlier.tone}
+            title={earlier.notice.title}
+            body={earlier.notice.body}
+            when={ago(minutesOf(alert.time) - minutesOf(earlier.time))}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** How closely a feature matches what this visitor told us they care about. */
+function relevance(item, goals, day) {
+  return item.goals.filter((g) => goals.includes(g)).length + (item.days?.includes(day) ? 1 : 0);
+}
+
+/**
+ * "Take a closer look." — pick a detail and the product view crossfades to it. The details a
+ * visitor said matter to them come first.
+ */
 export default function CloserLook() {
   const [active, setActive] = useState(0);
   const { openViewer } = useViewer3D();
+  const { goals, day } = useYou();
+  const items = useMemo(
+    // Stable sort: equal scores keep their original order.
+    () => [...ITEMS].sort((a, b) => relevance(b, goals, day) - relevance(a, goals, day)),
+    [goals, day],
+  );
+
+  // When the order changes, open the detail that now leads.
+  const orderKey = items.map((it) => it.id).join();
+  const [shownOrder, setShownOrder] = useState(orderKey);
+  if (shownOrder !== orderKey) {
+    setShownOrder(orderKey);
+    setActive(0);
+  }
 
   return (
     <section id="closer-look" className="cl" data-theme="light" aria-labelledby="cl-title">
       <div className="wrap-wide">
         <div className="cl__head">
-          <Reveal as="h2" id="cl-title" className="t-section-title">
-            Take a closer look.
+          <Reveal as="h2" id="cl-title" className="t-section-title t-mixed">
+            Take a <strong>closer look.</strong>
           </Reveal>
           <button
             type="button"
@@ -90,26 +155,37 @@ export default function CloserLook() {
 
         <Reveal y={48} amount={0.15} className="cl__stage">
           <div className="cl__media">
-            {ITEMS.map((it, i) => (
-              <img
-                key={it.id}
-                className={`cl__img cl__img--${it.fit}`}
-                data-active={i === active}
-                src={it.img.src}
-                srcSet={it.img.srcSet}
-                sizes="(min-width: 1024px) 760px, 90vw"
-                width={it.img.w}
-                height={it.img.h}
-                alt={i === active ? it.alt : ''}
-                aria-hidden={i !== active}
-                loading="lazy"
-                decoding="async"
-              />
-            ))}
+            {items.map((it, i) =>
+              it.visual === 'alert' ? (
+                <div
+                  key={it.id}
+                  className="cl__img cl__img--alert"
+                  data-active={i === active}
+                  aria-hidden={i !== active}
+                >
+                  <AlertPhone day={day} />
+                </div>
+              ) : (
+                <img
+                  key={it.id}
+                  className={`cl__img cl__img--${it.fit}`}
+                  data-active={i === active}
+                  src={it.img.src}
+                  srcSet={it.img.srcSet}
+                  sizes="(min-width: 1024px) 760px, 90vw"
+                  width={it.img.w}
+                  height={it.img.h}
+                  alt={i === active ? it.alt : ''}
+                  aria-hidden={i !== active}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ),
+            )}
           </div>
 
           <ul className="cl__pills">
-            {ITEMS.map((it, i) => {
+            {items.map((it, i) => {
               const open = i === active;
               return (
                 <li key={it.id} className="cl-pill" data-active={open}>

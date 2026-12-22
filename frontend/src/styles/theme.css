@@ -1,0 +1,205 @@
+/*
+ * Pitch-deck theme for the page itself (main, footer, contact sheet).
+ * The two navigation bars keep their own look: nothing here reaches .gnav or .lnav.
+ * Palette sampled from "ITSSAFE Company Pitch.pdf".
+ */
+:root {
+  --pk-paper: #fcfcfc;
+  --pk-panel: #f1f2f5;
+  --pk-ink: #11151d;
+  --pk-slate: #485060;
+  --pk-line: #e2e5ea;
+  --pk-orange: #e65a0a;
+  --pk-burnt: #c2410c;
+  --pk-peach: #f8c99e;
+  --pk-peach-soft: #fce1cb;
+  --pk-blue: #1e4d7a;
+  --pk-green: #3d6a12;
+  --pk-red: #b91c1c;
+
+  --font-display: "Montserrat", var(--font-sans);
+
+  /* Gloss: a lit top edge falling to a deeper base, the way light sits on the band's case. */
+  --gloss-orange: linear-gradient(180deg, #f68a45 0%, #e65a0a 52%, #c94c07 100%);
+  --gloss-ink:
+    radial-gradient(90% 70% at 0% 0%, rgb(255 255 255 / 0.1), transparent 60%),
+    linear-gradient(160deg, #222b3a 0%, #11151d 55%, #0b0e14 100%);
+  --gloss-white: linear-gradient(180deg, #ffffff 0%, #f6f7f9 100%);
+  --gloss-ink-chip: linear-gradient(180deg, #2a3343 0%, #11151d 100%);
+  --shadow-soft: 0 28px 56px -30px rgb(17 21 29 / 0.28);
+  --shadow-ink: 0 32px 64px -32px rgb(17 21 29 / 0.6);
+}
+
+@layer components {
+  main,
+  .footer,
+  .sheet {
+    font-family: var(--font-display);
+  }
+
+  main {
+    background: var(--pk-paper);
+    color: var(--pk-ink);
+  }
+
+  main :focus-visible,
+  .sheet :focus-visible {
+    outline-color: var(--pk-blue);
+  }
+
+  /* ── Type ───────────────────────────────────────────────────────────── */
+  main .t-eyebrow {
+    color: var(--pk-burnt);
+    font-size: clamp(14px, 1.35vw, 19px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Montserrat runs wider than Inter: the same sizes, set a touch smaller. */
+  main .t-h2 {
+    font-size: calc(var(--fs-h2) * 0.86);
+    letter-spacing: -0.02em;
+  }
+
+  main .t-section-title {
+    font-size: calc(var(--fs-section-title) * 0.9);
+    letter-spacing: -0.02em;
+  }
+
+  main .t-quote {
+    font-size: calc(var(--fs-quote) * 0.86);
+    letter-spacing: -0.02em;
+  }
+
+  main .t-lead {
+    color: var(--pk-slate);
+    font-size: calc(var(--fs-lead) * 0.88);
+    line-height: 1.35;
+    font-weight: 400;
+  }
+
+  /* The deck's headline voice: light words carrying a bold phrase ("Every layer, designed by us"). */
+  .t-mixed {
+    font-weight: 300;
+  }
+
+  .t-mixed strong {
+    font-weight: 700;
+  }
+
+  /* ── Actions ────────────────────────────────────────────────────────── */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--gloss-orange);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -1px 0 rgb(0 0 0 / 0.12),
+      0 12px 24px -12px rgb(230 90 10 / 0.75);
+    transition:
+      transform 0.2s var(--ease-apple),
+      box-shadow 0.3s var(--ease-apple);
+  }
+
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.5) 48%, transparent 66%);
+    transform: translateX(-120%);
+    transition: transform 0.8s var(--ease-apple);
+  }
+
+  .btn:hover {
+    background: var(--gloss-orange);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -1px 0 rgb(0 0 0 / 0.12),
+      0 16px 30px -12px rgb(230 90 10 / 0.85);
+  }
+
+  .btn:hover::after {
+    transform: translateX(120%);
+  }
+
+  main .link {
+    color: var(--pk-blue);
+    font-weight: 600;
+  }
+
+  main .v3d-badge-btn--light {
+    background: var(--gloss-white);
+    border: 1px solid var(--pk-line);
+    color: var(--pk-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 8px 18px -10px rgb(17 21 29 / 0.3);
+  }
+
+  main .v3d-badge-btn--light:hover {
+    background: #fff;
+    border-color: #b9c0ca;
+  }
+
+  /* ── Chips ──────────────────────────────────────────────────────────── */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--pk-line);
+    border-radius: 980px;
+    background: var(--gloss-white);
+    color: var(--pk-ink);
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 3px 8px -5px rgb(17 21 29 / 0.25);
+    transition:
+      color 0.25s var(--ease-apple),
+      border-color 0.25s var(--ease-apple),
+      box-shadow 0.25s var(--ease-apple),
+      transform 0.2s var(--ease-apple);
+  }
+
+  .chip:hover {
+    border-color: #b9c0ca;
+  }
+
+  .chip:active {
+    transform: scale(0.96);
+  }
+
+  /* Orange is saved for actions; a choice the visitor has made reads in ink. */
+  .chip[aria-pressed="true"] {
+    border-color: transparent;
+    background: var(--gloss-ink-chip);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 10px 20px -12px rgb(17 21 29 / 0.7);
+  }
+
+  /* ── Sheen: one pass of light across a glossy surface (see Sheen.jsx) ── */
+  .sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.24) 50%, transparent 65%);
+    pointer-events: none;
+  }
+}

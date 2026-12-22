@@ -1,8 +1,8 @@
 /* Closing call to action — magnetic product showcase card */
 @layer components {
   .closing {
-    padding-block: calc(var(--section-pad) * 0.7) var(--section-pad);
-    background: var(--color-mist);
+    padding-block: var(--section-pad);
+    background: var(--pk-paper);
   }
 
   .closing__card {
@@ -11,14 +11,12 @@
     overflow: visible;
     border-radius: var(--radius-tile);
     background:
-      radial-gradient(circle 480px at 28% 50%, rgb(255 106 26 / 0.28) 0%, rgb(255 106 26 / 0.08) 50%, transparent 80%),
-      radial-gradient(circle 380px at 85% 15%, rgb(0 180 216 / 0.12) 0%, transparent 60%),
-      linear-gradient(135deg, #111116 0%, #07070a 100%);
+      radial-gradient(circle 480px at 28% 50%, rgb(150 175 210 / 0.2) 0%, rgb(150 175 210 / 0.05) 50%, transparent 80%),
+      var(--gloss-ink);
     box-shadow:
-      0 32px 64px -16px rgb(0 0 0 / 0.5),
-      0 0 80px -20px rgb(255 106 26 / 0.22),
-      inset 0 1px 0 rgb(255 255 255 / 0.18);
-    border: 1px solid rgb(255 255 255 / 0.12);
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      var(--shadow-ink);
+    border: 1px solid rgb(255 255 255 / 0.08);
     color: #fff;
     isolation: isolate;
   }
@@ -45,7 +43,7 @@
     transform-origin: center center;
     filter:
       drop-shadow(0 16px 24px rgb(0 0 0 / 0.65))
-      drop-shadow(0 0 35px rgb(255 106 26 / 0.35));
+      drop-shadow(0 0 35px rgb(255 106 26 / 0.15));
     transition:
       transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
       filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -68,7 +66,7 @@
     width: 140%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 106 26 / 0.32), rgb(255 106 26 / 0.1) 45%, transparent 75%);
+    background: radial-gradient(closest-side, rgb(190 205 225 / 0.22), rgb(190 205 225 / 0.06) 45%, transparent 75%);
     translate: -50% -50%;
     z-index: 1;
     pointer-events: none;
@@ -94,9 +92,9 @@
     gap: 8px;
     padding: 5px 14px;
     border-radius: 980px;
-    background: rgb(255 106 26 / 0.14);
-    border: 1px solid rgb(255 106 26 / 0.35);
-    color: #ff9a5c;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    color: #e8ebf0;
     font-size: 12px;
     line-height: 1;
     font-weight: 700;
@@ -108,8 +106,8 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #ff6a1a;
-    box-shadow: 0 0 8px #ff6a1a;
+    background: #fff;
+    box-shadow: 0 0 8px rgb(255 255 255 / 0.8);
     animation: pulseGlow 2.4s ease-in-out infinite;
   }
 
@@ -133,9 +131,13 @@
 
   .closing__sub {
     margin-top: 10px;
-    color: #a1a1a6;
     max-width: 480px;
     margin-inline: auto;
+  }
+
+  /* Beats the shared light-section lead colour without touching layout. */
+  .closing__card .closing__sub {
+    color: rgb(255 255 255 / 0.74);
   }
 
   .closing__actions {
@@ -147,18 +149,25 @@
   }
 
   .closing__cta {
-    background: #fff;
-    color: #000;
-    font-weight: 600;
     padding: 0.6em 1.35em;
-    box-shadow: 0 8px 24px -4px rgb(255 255 255 / 0.28);
-    transition: background-color 0.2s var(--ease-apple), transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
   }
 
   .closing__cta:hover {
-    background: #f5f5f7;
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px -4px rgb(255 255 255 / 0.45);
+  }
+
+  /* Clips the sheen to the card while the band is free to lift out of it on hover. */
+  .closing__shine {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .closing__card .closing__link {
+    color: #fff;
   }
 
   .closing__link {

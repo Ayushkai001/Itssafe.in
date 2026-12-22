@@ -2,8 +2,8 @@
 @layer components {
   .footer {
     padding-block: 32px max(28px, env(safe-area-inset-bottom));
-    background: var(--color-mist);
-    color: var(--color-ink-muted);
+    background: var(--pk-panel);
+    color: var(--pk-slate);
     font-size: 12px;
     line-height: 1.34;
   }
@@ -17,8 +17,8 @@
   }
 
   .footer__brand strong {
-    color: var(--color-ink);
-    font-weight: 600;
+    color: var(--pk-ink);
+    font-weight: 700;
   }
 
   .footer__logo {
@@ -43,10 +43,12 @@
 
   .footer__heading {
     margin-bottom: 8px;
-    color: var(--color-ink);
+    color: var(--pk-ink);
     font-size: 12px;
     line-height: 1.34;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 
   .footer__col ul {
@@ -56,12 +58,12 @@
   }
 
   .footer__link {
-    color: #424245;
+    color: var(--pk-slate);
     text-align: left;
   }
 
   .footer__link:hover {
-    color: var(--color-ink);
+    color: var(--pk-ink);
     text-decoration: underline;
     text-underline-offset: 2px;
   }

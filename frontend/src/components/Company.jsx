@@ -1,4 +1,5 @@
 import Reveal from './Reveal';
+import Sheen from './Sheen';
 import { keepCompounds as k } from '../lib/text';
 import logo from '../assets/itssafe_logo.png';
 import watermark from '../assets/vision-watermark.jpg';
@@ -6,7 +7,7 @@ import missionWatermark from '../assets/mission-watermark.png';
 
 export default function Company() {
   return (
-    <section id="company" className="company" data-theme="dark" aria-labelledby="company-title">
+    <section id="company" className="company" data-theme="light" aria-labelledby="company-title">
       {/* ── DPIIT Certificate Badge (restored from pre-Figma build) ── */}
       <a
         href="https://drive.google.com/file/d/17d763UN_hCj1pfiwkKuEvo-JyF3D8ahF/view"
@@ -58,6 +59,7 @@ export default function Company() {
 
       <div className="wrap-wide company__cards">
         <Reveal as="article" id="mission" y={48} amount={0.25} className="mv-card" aria-labelledby="mission-title">
+          <Sheen delay={0.4} amount={0.4} />
           <div className="mv-card__watermark" aria-hidden="true">
             <img
               src={watermark}
@@ -93,6 +95,7 @@ export default function Company() {
           className="mv-card mv-card--vision"
           aria-labelledby="vision-title"
         >
+          <Sheen delay={0.55} amount={0.4} />
           <div className="mv-card__watermark" aria-hidden="true">
             <img
               src={missionWatermark}

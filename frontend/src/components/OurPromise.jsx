@@ -6,6 +6,7 @@ import { keepCompounds } from '../lib/text';
 import preventImg from '../assets/promise/prevent.jpg';
 import predictImg from '../assets/promise/predict.jpg';
 import protectImg from '../assets/warble/hero-band-800.webp';
+import Sheen from './Sheen';
 
 const DURATION = 6000;
 
@@ -14,24 +15,24 @@ const PILLARS = [
     id: 'prevent',
     title: 'Prevent',
     icon: 'shieldCheck',
-    lead: 'Identifying risks before they become disasters.',
-    text: 'Continuous real-time industrial hazard surveillance and environmental telemetry to detect collapse, gas leaks, and machinery threats before they escalate.',
+    lead: 'Catching the warning signs before they become emergencies.',
+    text: 'Your heart, oxygen, heat stress and fatigue, watched around the clock, with an alert the moment your SpO₂ drops below 94%.',
     image: preventImg,
   },
   {
     id: 'predict',
     title: 'Predict',
     icon: 'burst',
-    lead: 'AI/ML models for real-time monitoring and early warnings.',
-    text: 'Custom in-house algorithms trained over crores of data windows to forecast worker fatigue, heat stress, and hazardous anomalies seconds in advance.',
+    lead: 'An early warning, before you feel it.',
+    text: 'Our own AI, trained over crores of data windows, forecasts your fatigue up to nine minutes before it sets in, and tracks heat stress.',
     image: predictImg,
   },
   {
     id: 'protect',
     title: 'Protect',
     icon: 'watchPulse',
-    lead: 'Smart wearable devices for health monitoring and prediction.',
-    text: 'Rugged IP68 Warble AI hardware equipped with multimodal physiological sensors guarding industrial workforces 24/7 in extreme conditions.',
+    lead: 'On your wrist, day and night.',
+    text: 'Rugged IP68 hardware with multimodal physiological sensors that monitor you 24/7, and a buzz the moment something needs your attention.',
     image: protectImg,
   },
   // {
@@ -182,8 +183,8 @@ export default function OurPromise() {
       : 'Play promise gallery';
 
   return (
-    <section id="promise" ref={sectionRef} className="promise" data-theme="dark" aria-labelledby="promise-title">
-      <div className="wrap-text promise__head">
+    <section id="promise" ref={sectionRef} className="promise" data-theme="light" aria-labelledby="promise-title">
+      <div className="wrap-wide promise__head">
         <Reveal as="p" className="t-eyebrow">
           Our promise
         </Reveal>
@@ -215,6 +216,7 @@ export default function OurPromise() {
               onMouseMove={p.id === 'protect' ? onProtectMouseMove : undefined}
               onMouseLeave={p.id === 'protect' ? onProtectMouseLeave : undefined}
             >
+              <Sheen delay={0.2} amount={0.5} />
               {/* Atmospheric 3D Render & Ambient Lighting Layer */}
               <div className="promise-card__watermark" aria-hidden="true">
                 <span className={`promise-card__aura promise-card__aura--${p.id}`} />
@@ -246,7 +248,9 @@ export default function OurPromise() {
                   <span>{p.title}</span>
                 </div>
                 <h3 className="promise-card__lead">{keepCompounds(p.lead)}</h3>
-                <p className="promise-card__text">{keepCompounds(p.text)}</p>
+                <p className="promise-card__text">
+                  {keepCompounds(p.text)}
+                </p>
               </div>
             </li>
           ))}

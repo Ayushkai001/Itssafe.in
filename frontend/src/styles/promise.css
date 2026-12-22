@@ -4,40 +4,25 @@
     position: relative;
     container-type: inline-size;
     padding-block: var(--section-pad) calc(var(--section-pad) * 0.72);
-    background: var(--color-night-surface);
-    color: var(--color-night-ink);
+    background: var(--pk-panel);
+    color: var(--pk-ink);
     overflow: hidden;
   }
 
   .promise__head {
     position: relative;
     z-index: 2;
-    text-align: center;
-    margin-inline: auto;
-  }
-
-  .promise__head .t-eyebrow {
-    color: #ff8533;
-    font-size: 14px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    text-align: center;
   }
 
   .promise__head .t-section-title {
     margin-top: 10px;
-    color: #fff;
-    text-align: center;
+    color: var(--pk-ink);
   }
 
   .promise__tagline {
     display: inline-block;
-    color: #34d399;
-    background: linear-gradient(90deg, #34d399 0%, #10b981 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--pk-slate);
+    font-weight: 300;
   }
 
   /* ── Horizontal Scroll Track (Snap Carousel) ────────────────────────── */
@@ -61,7 +46,7 @@
   }
 
   .promise__track:focus-visible {
-    outline: 2px solid #ff8533;
+    outline: 2px solid var(--pk-burnt);
     outline-offset: -3px;
   }
 
@@ -73,8 +58,11 @@
     height: 520px;
     overflow: hidden;
     border-radius: var(--radius-tile);
-    background: #0c0c10;
-    border: 1px solid rgb(255 255 255 / 0.1);
+    background: var(--gloss-ink);
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 30px 60px -34px rgb(17 21 29 / 0.55);
     scroll-snap-align: start;
     isolation: isolate;
     display: flex;
@@ -90,8 +78,10 @@
   }
 
   .promise-card:hover {
-    border-color: rgb(255 255 255 / 0.22);
-    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.8);
+    border-color: rgb(255 255 255 / 0.18);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 36px 70px -30px rgb(17 21 29 / 0.6);
   }
 
   .promise-card[data-active="true"] {
@@ -132,22 +122,13 @@
     height: 16px;
   }
 
-  .promise-card__badge--prevent {
-    background: rgb(245 158 11 / 0.16);
-    border: 1px solid rgb(245 158 11 / 0.4);
-    color: #fbbf24;
-  }
-
-  .promise-card__badge--predict {
-    background: rgb(6 182 212 / 0.16);
-    border: 1px solid rgb(6 182 212 / 0.4);
-    color: #38bdf8;
-  }
-
+  /* One quiet glass style for all three; the cards carry the colour in their images. */
+  .promise-card__badge--prevent,
+  .promise-card__badge--predict,
   .promise-card__badge--protect {
-    background: rgb(255 106 26 / 0.16);
-    border: 1px solid rgb(255 106 26 / 0.4);
-    color: #ff9a5c;
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    color: #e8ebf0;
   }
 
   .promise-card__badge--preserve {
@@ -198,15 +179,15 @@
   }
 
   .promise-card__aura--prevent {
-    background: radial-gradient(closest-side, rgb(245 158 11 / 0.35), rgb(217 119 6 / 0.12) 45%, transparent 75%);
+    background: radial-gradient(closest-side, rgb(170 185 205 / 0.22), rgb(120 135 160 / 0.08) 45%, transparent 75%);
   }
 
   .promise-card__aura--predict {
-    background: radial-gradient(closest-side, rgb(6 182 212 / 0.35), rgb(2 132 199 / 0.12) 45%, transparent 75%);
+    background: radial-gradient(closest-side, rgb(60 120 190 / 0.42), rgb(30 77 122 / 0.16) 45%, transparent 75%);
   }
 
   .promise-card__aura--protect {
-    background: radial-gradient(closest-side, rgb(255 106 26 / 0.42), rgb(234 88 12 / 0.14) 45%, transparent 75%);
+    background: radial-gradient(closest-side, rgb(230 90 10 / 0.26), rgb(194 65 12 / 0.08) 45%, transparent 75%);
   }
 
   .promise-card__aura--preserve {
@@ -293,13 +274,13 @@
     opacity: 0.98;
     transform: scale(var(--tilt-scale, 1.15));
     transform-origin: center center;
-    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 40px rgba(255, 106, 26, 0.4));
+    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 40px rgba(255, 106, 26, 0.18));
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .promise-card[data-active="true"] .promise-media--protect {
     opacity: 1;
-    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 52px rgba(255, 106, 26, 0.52));
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 52px rgba(255, 106, 26, 0.22));
   }
 
   .promise-card--protect:hover .promise-media--protect {
@@ -332,11 +313,11 @@
     height: 56px;
     padding: 0 14px;
     border-radius: 980px;
-    background: rgb(40 40 45 / 0.85);
-    border: 1px solid rgb(255 255 255 / 0.12);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5);
+    background: var(--gloss-white);
+    border: 1px solid var(--pk-line);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 12px 28px -16px rgb(17 21 29 / 0.35);
   }
 
   .promise-dot {
@@ -346,7 +327,7 @@
     height: 44px;
     padding: 0 10px;
     border-radius: 980px;
-    color: rgb(255 255 255 / 0.6);
+    color: var(--pk-slate);
     font-size: 13px;
     font-weight: 600;
     transition: color 0.3s var(--ease-apple), background-color 0.3s var(--ease-apple);
@@ -354,13 +335,13 @@
   }
 
   .promise-dot:hover {
-    color: #fff;
-    background: rgb(255 255 255 / 0.08);
+    color: var(--pk-ink);
+    background: var(--pk-panel);
   }
 
   .promise-dot[aria-current="true"] {
-    color: #fff;
-    background: rgb(255 255 255 / 0.14);
+    color: var(--pk-ink);
+    background: var(--pk-panel);
   }
 
   .promise-dot__track {
@@ -370,20 +351,20 @@
     height: 8px;
     overflow: hidden;
     border-radius: 980px;
-    background: rgb(255 255 255 / 0.35);
+    background: #c9ced6;
     transition: width 0.5s var(--ease-apple), background-color 0.3s var(--ease-apple);
   }
 
   .promise-dot[aria-current="true"] .promise-dot__track {
     width: 32px;
-    background: rgb(255 255 255 / 0.25);
+    background: #d5dae1;
   }
 
   .promise-dot__fill {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: #ff8533;
+    background: var(--pk-ink);
     transform: scaleX(0);
     transform-origin: left center;
   }
@@ -417,18 +398,18 @@
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: rgb(40 40 45 / 0.85);
-    border: 1px solid rgb(255 255 255 / 0.12);
-    color: #fff;
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5);
-    transition: background-color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
+    background: var(--gloss-white);
+    border: 1px solid var(--pk-line);
+    color: var(--pk-ink);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 12px 28px -16px rgb(17 21 29 / 0.35);
+    transition: border-color 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
     cursor: pointer;
   }
 
   .promise-play:hover {
-    background: rgb(60 60 68 / 0.9);
+    border-color: #b9c0ca;
     transform: scale(1.05);
   }
 
@@ -499,8 +480,9 @@
       mix-blend-mode: luminosity;
       opacity: 0.35;
       filter: contrast(1.25) brightness(0.95);
-      mask-image: linear-gradient(to right, black 60%, transparent 96%);
-      -webkit-mask-image: linear-gradient(to right, black 60%, transparent 96%);
+      /* Fades out before the mirrored lettering at the image's right edge. */
+      mask-image: linear-gradient(to right, black 50%, transparent 80%);
+      -webkit-mask-image: linear-gradient(to right, black 50%, transparent 80%);
     }
 
     .promise-card[data-active="true"] .promise-media--prevent {
@@ -584,7 +566,7 @@
       transform-style: preserve-3d;
       transform-origin: center center;
       transform: perspective(1000px) translateY(-50%) scale(var(--tilt-scale, 1.15)) translateZ(var(--tilt-tz, 0px)) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
-      filter: drop-shadow(0 22px 48px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 55px rgba(255, 106, 26, 0.45));
+      filter: drop-shadow(0 22px 48px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 55px rgba(255, 106, 26, 0.2));
       transition:
         transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
         filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);

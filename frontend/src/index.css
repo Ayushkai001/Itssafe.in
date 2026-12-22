@@ -5,12 +5,15 @@
 @import "./styles/base.css";
 @import "./styles/layout.css";
 @import "./styles/type.css";
+@import "./styles/theme.css";
 
 /* Page sections, in page order */
 @import "./styles/nav.css";
 @import "./styles/hero.css";
+@import "./styles/you.css";
 @import "./styles/highlights.css";
 @import "./styles/closer-look.css";
+@import "./styles/day.css";
 @import "./styles/story.css";
 @import "./styles/inside.css";
 @import "./styles/promise.css";

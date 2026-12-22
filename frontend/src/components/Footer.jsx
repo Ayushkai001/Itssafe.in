@@ -9,6 +9,7 @@ const COLUMNS = [
     title: 'Warble AI',
     links: [
       ['Overview', '#top'],
+      ['Make it yours', '#yours'],
       ['Take a closer look', '#closer-look'],
       ['Made in India', '#inside'],
       ['Get Warble AI', '#meet'],

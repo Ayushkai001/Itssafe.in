@@ -3,7 +3,6 @@
   .inside {
     padding-block: var(--section-pad);
     background: #fff;
-    text-align: center;
   }
 
   .inside__head .t-h2 {
@@ -11,9 +10,8 @@
   }
 
   .inside__lead {
-    margin: 16px auto 0;
-    max-width: 800px;
-    color: var(--color-ink-muted);
+    margin-top: 16px;
+    max-width: 760px;
   }
 
   .inside__stage {
@@ -85,36 +83,71 @@
     }
   }
 
+  /* The deck's four colour tiles: ink, blue, orange, green */
   .inside__layers {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px 20px;
+    gap: 24px 12px;
     margin-top: 48px;
     list-style: none;
-    text-align: center;
+    text-align: left;
   }
 
   .inside-layer {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
   }
 
-  .inside-layer svg {
+  .inside-layer__tile {
+    --tile: var(--pk-ink);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    min-height: 140px;
+    padding: 18px;
+    overflow: hidden;
+    border-radius: 16px;
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.2), transparent 55%),
+      linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.18)),
+      var(--tile);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 22px 40px -24px var(--tile);
+  }
+
+  .inside-layer__tile--blue {
+    --tile: var(--pk-blue);
+  }
+
+  .inside-layer__tile--orange {
+    --tile: var(--pk-burnt);
+  }
+
+  .inside-layer__tile--green {
+    --tile: var(--pk-green);
+  }
+
+  .inside-layer__tile svg {
     display: block;
-    width: 40px;
-    height: 40px;
-    color: var(--color-ember);
+    width: 30px;
+    height: 30px;
+    color: #fff;
   }
 
   .inside-layer__title {
-    margin-top: 14px;
+    color: #fff;
+    font-size: clamp(18px, 4.6vw, 24px);
+    line-height: 1.15;
+    font-weight: 700;
   }
 
   .inside-layer__copy {
-    margin-top: 6px;
-    color: var(--color-ink-muted);
+    margin-top: 12px;
+    color: var(--pk-slate);
     font-size: var(--fs-feature-copy);
     line-height: 1.4;
     font-weight: 500;
@@ -133,25 +166,17 @@
   @media (min-width: 1024px) {
     .inside__layers {
       grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      width: min(1100px, 100% - 2 * var(--gutter));
+      gap: 20px;
       margin-top: 72px;
     }
 
-    .inside-layer {
-      padding-inline: 24px;
-    }
-
-    .inside-layer + .inside-layer {
-      border-left: 1px solid var(--color-fog);
+    .inside-layer__tile {
+      min-height: 180px;
+      padding: 22px;
     }
 
     .inside-layer__title {
-      margin-top: 28px;
-    }
-
-    .inside-layer__copy {
-      margin-top: 10px;
+      font-size: 24px;
     }
   }
 }
