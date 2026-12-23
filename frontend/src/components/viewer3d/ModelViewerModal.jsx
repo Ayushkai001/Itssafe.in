@@ -1,15 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import '@google/model-viewer';
-import posterImg from '../../assets/warble/design-band-1240.webp';
+// A still of this model from HOME_ORBIT (transparent), so the hand-off from poster to live model is seamless.
+import posterImg from '../../assets/warble/viewer-poster-5.0-1386.webp';
 import { EASE } from '../../lib/motion';
 
+/*
+ * Camera presets for the 5.0 model: the band lies flat, strap out straight, with the module
+ * at the origin (its centre 5.5 mm up). The close-ups aim at the module; the others frame
+ * the whole band. Sensors looks up from underneath, so the orbit allows the camera below.
+ */
+const MODULE = '0m 0.0055m 0m';
+const WHOLE = 'auto auto auto';
+// Opening view: a 3/4 look from above. Phones sit a little further back so the strap fits the tall frame.
+const HOME_ORBIT = `-35deg 55deg ${window.matchMedia('(max-width: 767px)').matches ? 100 : 80}%`;
 const PRESETS = [
-  { id: 'beauty', label: '3/4 Angle', orbit: '45deg 75deg auto' },
-  { id: 'front', label: 'Front', orbit: '0deg 75deg auto' },
-  { id: 'sensors', label: 'Sensors', orbit: '180deg 85deg auto' },
-  { id: 'profile', label: 'Profile', orbit: '90deg 85deg auto' },
-  { id: 'top', label: 'Top View', orbit: '0deg 15deg auto' },
+  { id: 'beauty', label: '3/4 Angle', orbit: HOME_ORBIT, target: WHOLE },
+  { id: 'front', label: 'Front', orbit: '0deg 10deg 45%', target: MODULE },
+  { id: 'sensors', label: 'Sensors', orbit: '180deg 170deg 45%', target: MODULE },
+  { id: 'profile', label: 'Profile', orbit: '90deg 80deg 50%', target: MODULE },
+  { id: 'top', label: 'Top View', orbit: '0deg 8deg auto', target: WHOLE },
 ];
 
 export default function ModelViewerModal({ open, onClose }) {
@@ -44,7 +54,10 @@ export default function ModelViewerModal({ open, onClose }) {
   const handlePreset = (preset) => {
     setActivePreset(preset.id);
     if (viewerRef.current) {
+      // Auto-rotate turns the model, not the camera: undo that turn so each preset is the same view.
+      viewerRef.current.resetTurntableRotation();
       viewerRef.current.cameraOrbit = preset.orbit;
+      viewerRef.current.cameraTarget = preset.target;
     }
   };
 
@@ -67,8 +80,9 @@ export default function ModelViewerModal({ open, onClose }) {
   const resetView = () => {
     setActivePreset('beauty');
     if (viewerRef.current) {
-      viewerRef.current.cameraOrbit = '45deg 75deg auto';
-      viewerRef.current.cameraTarget = 'auto auto auto';
+      viewerRef.current.resetTurntableRotation();
+      viewerRef.current.cameraOrbit = HOME_ORBIT;
+      viewerRef.current.cameraTarget = WHOLE;
       viewerRef.current.jumpCameraToGoal();
     }
   };
@@ -100,7 +114,7 @@ export default function ModelViewerModal({ open, onClose }) {
               <div className="v3d-header__info">
                 <span className="v3d-pill">360° Interactive Model</span>
                 <h2 id="v3d-title" className="v3d-title">
-                  Warble AI 3.0
+                  Warble AI 5.0
                 </h2>
               </div>
 
@@ -128,15 +142,15 @@ export default function ModelViewerModal({ open, onClose }) {
               {!loaded && (
                 <div className="v3d-loader" aria-live="polite">
                   <span className="v3d-spinner" />
-                  <span className="v3d-loader__text">Loading Warble AI 3.0 model...</span>
+                  <span className="v3d-loader__text">Loading Warble AI 5.0 model...</span>
                 </div>
               )}
 
               <model-viewer
                 ref={viewerRef}
-                src="/models/warble-3.0.glb"
+                src="/models/warble-5.0.glb"
                 poster={posterImg}
-                alt="Warble AI 3.0 interactive 3D model"
+                alt="Warble AI 5.0 interactive 3D model"
                 camera-controls
                 touch-action="pan-y"
                 auto-rotate={autoRotate ? '' : undefined}
@@ -145,9 +159,9 @@ export default function ModelViewerModal({ open, onClose }) {
                 shadow-intensity="1.5"
                 shadow-softness="0.8"
                 exposure="1.05"
-                camera-orbit="45deg 75deg auto"
-                min-camera-orbit="auto auto 40%"
-                max-camera-orbit="auto auto 200%"
+                camera-orbit={HOME_ORBIT}
+                min-camera-orbit="auto 5deg 40%"
+                max-camera-orbit="auto 175deg 200%"
                 ar
                 ar-modes="webxr scene-viewer quick-look"
                 ar-scale="auto"
