@@ -1,4 +1,4 @@
-/* "Make it yours": a few answers on the left, the app speaking back on the right */
+/* "Make it yours": the app on a phone, then a day of its notifications */
 @layer components {
   .yours {
     padding-block: var(--section-pad);
@@ -20,171 +20,9 @@
     margin-top: 40px;
   }
 
-  /* ── Answers ────────────────────────────────────────────────────────── */
-  .yours__form {
-    display: grid;
-    align-content: start;
-    gap: 28px;
-    padding: 28px 22px;
-    border: 1px solid var(--pk-line);
-    border-radius: 24px;
-    background: #fff;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .yours__field {
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .yours__label {
-    display: block;
-    margin-bottom: 12px;
-    padding: 0;
-    color: var(--pk-ink);
-    font-size: 17px;
-    line-height: 1.3;
-    font-weight: 700;
-  }
-
-  .yours__hint {
-    margin-left: 6px;
-    white-space: nowrap;
-    color: var(--pk-slate);
-    font-size: 14px;
-    font-weight: 400;
-  }
-
-  .yours__input {
-    display: block;
-    width: 100%;
-    height: 56px;
-    padding: 0 18px;
-    border: 1px solid var(--pk-line);
-    border-radius: 14px;
-    background: var(--pk-panel);
-    color: var(--pk-ink);
-    font: inherit;
-    font-size: 18px;
-    font-weight: 600;
-    transition:
-      border-color 0.2s var(--ease-apple),
-      box-shadow 0.2s var(--ease-apple),
-      background-color 0.2s var(--ease-apple);
-  }
-
-  .yours__input::placeholder {
-    color: #9aa1ad;
-    font-weight: 400;
-  }
-
-  .yours__input:focus {
-    outline: none;
-    border-color: var(--pk-ink);
-    background: #fff;
-    box-shadow: 0 0 0 4px rgb(17 21 29 / 0.08);
-  }
-
-  /* ── Kind of day: the one answer that changes the whole page ──────── */
-  .day-tiles {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .day-tile {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "icon label"
-      "icon blurb";
-    align-items: center;
-    column-gap: 12px;
-    row-gap: 2px;
-    min-height: 76px;
-    padding: 14px;
-    border: 1px solid var(--pk-line);
-    border-radius: 18px;
-    background: var(--gloss-white);
-    color: var(--pk-ink);
-    text-align: left;
-    box-shadow:
-      inset 0 1px 0 #fff,
-      0 3px 8px -5px rgb(17 21 29 / 0.25);
-    transition:
-      color 0.25s var(--ease-apple),
-      border-color 0.25s var(--ease-apple),
-      box-shadow 0.25s var(--ease-apple),
-      transform 0.2s var(--ease-apple);
-  }
-
-  .day-tile:hover {
-    border-color: #b9c0ca;
-  }
-
-  .day-tile:active {
-    transform: scale(0.98);
-  }
-
-  .day-tile__icon {
-    display: grid;
-    grid-area: icon;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: var(--pk-panel);
-    color: var(--pk-ink);
-    transition: background-color 0.25s var(--ease-apple);
-  }
-
-  .day-tile__icon svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  .day-tile__label {
-    grid-area: label;
-    align-self: end;
-    font-size: 15px;
-    line-height: 1.25;
-    font-weight: 700;
-  }
-
-  .day-tile__blurb {
-    grid-area: blurb;
-    align-self: start;
-    color: var(--pk-slate);
-    font-size: 12.5px;
-    line-height: 1.3;
-    transition: color 0.25s var(--ease-apple);
-  }
-
-  /* A choice the visitor has made reads in ink, like the chips. */
-  .day-tile[aria-pressed="true"] {
-    border-color: transparent;
-    background: var(--gloss-ink-chip);
-    color: #fff;
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.2),
-      0 12px 24px -14px rgb(17 21 29 / 0.75);
-  }
-
-  .day-tile[aria-pressed="true"] .day-tile__icon {
-    background: rgb(255 255 255 / 0.12);
-    color: #fff;
-  }
-
-  .day-tile[aria-pressed="true"] .day-tile__blurb {
-    color: rgb(255 255 255 / 0.7);
-  }
-
-  @media (max-width: 419px) {
-    .day-tiles {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  /* The day's notifications sit straight under the stage (their card comes from day.css). */
+  .yours__grid > .day__stage {
+    margin-top: 0;
   }
 
   .yours__forget {
@@ -753,74 +591,20 @@
     stroke-linejoin: round;
   }
 
-  .phone__caption {
-    width: fit-content;
-    margin: 16px auto 0;
-    padding: 4px 12px;
-    border-radius: 980px;
-    background: rgb(255 255 255 / 0.82);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    color: var(--pk-slate);
-    font-size: 12px;
-    font-weight: 500;
-    text-align: center;
-  }
-
-  /* ── The same day as four moments, below the answers and the phone ── */
-  .yours__day {
-    margin-top: 72px;
-  }
-
-  .yours__day-title {
-    color: var(--pk-ink);
-    font-size: clamp(28px, 3.4vw, 44px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-
-  .yours__day-lead {
-    max-width: 640px;
-    margin-top: 12px;
-    color: var(--pk-slate);
-    font-size: clamp(17px, 1.6vw, 21px);
-    line-height: 1.4;
-  }
-
   @media (min-width: 768px) {
-    .yours__day {
-      margin-top: 96px;
-    }
-
     .yours__grid {
       margin-top: 56px;
     }
-
-    .yours__form {
-      padding: 40px;
-    }
-
   }
 
   /*
-   * Desktop: the answers as one wide card, then a wide stage. The render fills the stage at its
-   * own framing (sensors left, clasp centre) and the phone stands in its empty right third.
+   * Desktop: a wide stage, then the day's notifications below it. The render fills the
+   * stage at its own framing (sensors left, clasp centre) and the phone stands in its empty
+   * right third.
    */
   @media (min-width: 1024px) {
     .yours__grid {
       gap: 20px;
-    }
-
-    .yours__form {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      column-gap: 56px;
-      row-gap: 28px;
-      padding: 40px 48px;
-    }
-
-    /* Kind of day down the left; what to show first, name and "forget" down the right. */
-    .yours__form > :first-child {
-      grid-row: span 3;
     }
 
     .yours__stage {

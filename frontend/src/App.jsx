@@ -32,9 +32,9 @@ export default function App() {
           <main id="main" tabIndex={-1} className="outline-none">
             <Inside />
             <Hero />
+            <CloserLook />
             <MadeForYou />
             {/* <Highlights /> */}
-            <CloserLook />
             {/* <Physiology />
             <Intelligence /> */}
             <OurPromise />

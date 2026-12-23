@@ -1,11 +1,20 @@
-/* Hero: the pitch-deck cover. Name on the left, a glossy honeycomb bleeding off the right edge. */
+/* Hero: name on the left, the studio photo of the band on the right, running off the right edge. */
 @layer components {
   .hero {
     position: relative;
     display: grid;
     overflow: hidden;
     padding-top: calc(var(--local-h) + 36px);
-    background: var(--pk-paper);
+    /*
+     * Glossy cool light, as in the pitch deck: a white glow behind the headline, a soft cool pool
+     * of light around the photo, on a cool light-grey wash that ends in the paper of the section
+     * below, so that join shows no line. Neutral, so it sits with the photo's grey floor; no warm
+     * or orange tint (orange stays scarce).
+     */
+    background:
+      radial-gradient(45% 60% at 72% 48%, rgb(190 202 220 / 0.6), transparent 70%),
+      radial-gradient(55% 65% at 16% 32%, rgb(255 255 255 / 0.95), transparent 70%),
+      linear-gradient(180deg, #f3f5f8 0%, #e6eaf0 72%, var(--pk-paper) 100%);
     color: var(--pk-ink);
   }
 
@@ -51,68 +60,81 @@
     font-weight: 700;
   }
 
-  /* ── Visual ─────────────────────────────────────────────────────────── */
+  /* ── Visual: studio render 11, whole, with its own light surface and shadow ── */
   .hero__visual {
     position: relative;
-    height: clamp(360px, 100vw, 520px);
     margin-top: 40px;
+    overflow: hidden;
+    aspect-ratio: 1420 / 1080;
+    /* The photo's floor colour, shown while it loads. */
+    background: #c4beb8;
   }
 
-  .hero__visual .honeycomb {
-    position: absolute;
-    inset: 0;
+  .hero__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  /* Paper-white light around the band, lifting it off the cells. */
-  .hero__glow {
+  /* Waterproof · Fireproof, dark frosted glass in the photo's bottom-left corner, clear of the
+     band: dark so the white labels read on the light floor. */
+  .hero__badges {
     position: absolute;
-    left: 50%;
-    top: 50%;
+    left: clamp(14px, 3.2%, 28px);
+    bottom: clamp(14px, 3.2%, 28px);
     z-index: 1;
-    width: min(92%, 560px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(252 252 252 / 0.95) 0%, rgb(252 252 252 / 0.8) 42%, rgb(252 252 252 / 0) 74%);
-    translate: -50% -50%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     pointer-events: none;
   }
 
-  .hero__band {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 2;
-    width: auto;
-    height: 78%;
-    translate: -50% -50%;
-    filter: drop-shadow(0 30px 34px rgb(17 21 29 / 0.3));
-    pointer-events: none;
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px 6px 9px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: rgb(18 18 20 / 0.62);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 6px 18px rgb(0 0 0 / 0.18);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .hero__band {
-      animation: hero-float 7s ease-in-out 2.2s infinite;
-    }
-  }
-
-  @keyframes hero-float {
-    0%,
-    100% {
-      translate: -50% -50%;
-    }
-
-    50% {
-      translate: -50% calc(-50% - 10px);
-    }
+  .hero__badge svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
   }
 
   @media (min-width: 768px) {
-    .hero__visual {
-      height: 560px;
+    .hero__badge {
+      gap: 8px;
+      padding: 8px 15px 8px 11px;
+      font-size: 13px;
+    }
+
+    .hero__badge svg {
+      width: 18px;
+      height: 18px;
     }
   }
 
-  /* Desktop: two halves, like the slide. The honeycomb runs to the right edge, top to bottom. */
+  /* Desktop: two halves. The photo sits in the right one, centred, running off the right edge. */
   @media (min-width: 1024px) {
     .hero {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -135,14 +157,31 @@
       font-size: clamp(22px, 2.1vw, 30px);
     }
 
+    /*
+     * As big as the screen allows: the right half plus a little of the gap beside the copy, but
+     * never taller than the hero below the nav (with breathing room), so the whole band always
+     * shows, uncropped, at its true proportions.
+     */
     .hero__visual {
-      height: auto;
-      min-height: 100%;
-      margin-top: 0;
+      --hero-photo-max-h: calc(min(880px, 100svh) - var(--local-h) - 80px);
+
+      align-self: center;
+      justify-self: end;
+      width: min(calc(100% + 40px), var(--hero-photo-max-h) * 1420 / 1080);
+      margin-top: var(--local-h);
+      border-radius: 28px 0 0 28px;
+      box-shadow: 0 30px 60px -30px rgb(17 21 29 / 0.35);
+    }
+  }
+
+  /* Very large monitors: a taller hero, so the photo can grow instead of hugging the edge. */
+  @media (min-width: 2200px) {
+    .hero {
+      min-height: min(1040px, 100svh);
     }
 
-    .hero__band {
-      height: min(72%, 560px);
+    .hero__visual {
+      --hero-photo-max-h: calc(min(1040px, 100svh) - var(--local-h) - 80px);
     }
   }
 

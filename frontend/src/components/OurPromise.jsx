@@ -5,7 +5,9 @@ import Reveal from './Reveal';
 import { keepCompounds } from '../lib/text';
 import preventImg from '../assets/promise/prevent.jpg';
 import predictImg from '../assets/promise/predict.jpg';
-import protectImg from '../assets/warble/hero-band-800.webp';
+// Studio render 10 (orange flat lay) on its own studio floor, turned upright so the lotus reads
+// upright too: shown as a portrait photo panel rather than a cut-out.
+import protectImg from '../assets/warble/promise-photo-10-1280.webp';
 
 const DURATION = 6000;
 
@@ -33,6 +35,9 @@ const PILLARS = [
     lead: 'Smart wearable devices for health monitoring and prediction.',
     text: 'Rugged IP68 Warble AI hardware equipped with multimodal physiological sensors guarding industrial workforces 24/7 in extreme conditions.',
     image: protectImg,
+    // A photo with its own background (.promise-photo): full colour and static, its floor fading
+    // into the card the way the Prevent photo does.
+    photo: { w: 720, h: 1280 },
   },
   // {
   //   id: 'preserve',
@@ -74,28 +79,7 @@ export default function OurPromise() {
   const inView = useInView(sectionRef, { amount: 0.35 });
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [protectTilt, setProtectTilt] = useState({ rx: 0, ry: 0, tz: 0, active: false });
   const autoplay = playing && !reduce && inView;
-
-  const onProtectMouseMove = useCallback((e) => {
-    const card = e.currentTarget;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const px = (x / rect.width) * 2 - 1; // -1 to 1
-    const py = (y / rect.height) * 2 - 1; // -1 to 1
-    setProtectTilt({
-      rx: -(py * 14),
-      ry: px * 16,
-      tz: 70,
-      active: true,
-    });
-  }, []);
-
-  const onProtectMouseLeave = useCallback(() => {
-    setProtectTilt({ rx: 0, ry: 0, tz: 0, active: false });
-  }, []);
 
   const scrollToIndex = useCallback(
     (i) => {
@@ -201,8 +185,6 @@ export default function OurPromise() {
               onClick={() => {
                 if (i !== index) scrollToIndex(i);
               }}
-              onMouseMove={p.id === 'protect' ? onProtectMouseMove : undefined}
-              onMouseLeave={p.id === 'protect' ? onProtectMouseLeave : undefined}
             >
               {/* Atmospheric 3D Render & Ambient Lighting Layer */}
               <div className="promise-card__watermark" aria-hidden="true">
@@ -212,19 +194,9 @@ export default function OurPromise() {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className={`promise-media promise-media--${p.id}`}
-                  width="1024"
-                  height="1024"
-                  style={
-                    p.id === 'protect'
-                      ? {
-                          '--tilt-rx': `${protectTilt.rx.toFixed(2)}deg`,
-                          '--tilt-ry': `${protectTilt.ry.toFixed(2)}deg`,
-                          '--tilt-tz': `${protectTilt.tz}px`,
-                          '--tilt-scale': protectTilt.active ? '1.24' : '1.15',
-                        }
-                      : undefined
-                  }
+                  className={p.photo ? 'promise-photo' : `promise-media promise-media--${p.id}`}
+                  width={p.photo?.w ?? 1024}
+                  height={p.photo?.h ?? 1024}
                 />
               </div>
 

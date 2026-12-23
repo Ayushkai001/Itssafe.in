@@ -1,8 +1,6 @@
-import { useId } from 'react';
 import clasp800 from '../assets/warble/warble-clasp-800.webp';
 import clasp1600 from '../assets/warble/warble-clasp-1600.webp';
 import clasp2400 from '../assets/warble/warble-clasp-2400.webp';
-import Icon from './Icons';
 import Reveal from './Reveal';
 import Swap from './you/Swap';
 import { useYou } from './you/context';
@@ -10,7 +8,7 @@ import DayMoments from './you/DayMoments';
 import HourClock from './you/HourClock';
 import { hhmm, useNow } from './you/useNow';
 import appMark from '../assets/brand/warble-app-mark.png';
-import { ALERT_AT, DAYS, DAY_BY_KEY, DEFAULT_READINGS, GOALS, dayOrDefault } from '../lib/you';
+import { ALERT_AT, DAY_BY_KEY, DEFAULT_READINGS, GOALS } from '../lib/you';
 
 /** Status shapes from the app: status never relies on colour alone (circle normal, triangle caution). */
 function Shape({ level = 'normal' }) {
@@ -107,7 +105,7 @@ function PhonePreview() {
   const since = now - (now % (5 * 60000)) - 45 * 60000;
 
   return (
-    <figure className="phone">
+    <figure className="phone" aria-label="The Warble AI app, with sample readings">
       <div className="cl-phone phone__body">
         <div className="phone__screen">
           <div className="phone__status" aria-hidden="true">
@@ -163,102 +161,30 @@ function PhonePreview() {
           <span className="phone__home" aria-hidden="true" />
         </div>
       </div>
-      <figcaption className="phone__caption">The Warble AI app, with sample readings</figcaption>
     </figure>
   );
 }
 
 /**
- * "Make it yours": one tap on the kind of day you have and the whole page answers; what the app
- * shows first and your name are optional extras. Below, that same day as four moments, the way
- * the app would report them.
+ * "Make it yours": the app on a phone, and below it a day as the app reports it: four moments,
+ * each with the notification it sends. Uses the visitor's saved day if they have one.
  */
 export default function MadeForYou() {
-  const uid = useId();
-  const { name, day, goals, personalised, setName, setDay, toggleGoal, forget } = useYou();
-  const current = dayOrDefault(day);
+  const { day, personalised, forget } = useYou();
 
   return (
     <section id="yours" className="yours" data-theme="light" aria-labelledby="yours-title">
       <div className="wrap-wide">
         <div className="yours__head">
-          <Reveal as="p" className="t-eyebrow">
+          <Reveal as="h2" id="yours-title" className="t-h2 t-mixed" delay={0.06}>
+            <Reveal as="h1" className="t-eyebrow">
             Make it yours
           </Reveal>
-          <Reveal as="h2" id="yours-title" className="t-h2 t-mixed" delay={0.06}>
-            A band that knows <strong>your day.</strong>
-          </Reveal>
-          <Reveal as="p" className="t-lead yours__lead" delay={0.12}>
-            Pick your kind of day and the whole page adjusts to it. Your answers stay on this device.
           </Reveal>
         </div>
 
         <div className="yours__grid">
-          <Reveal className="yours__form" y={36} amount={0.2}>
-            <fieldset className="yours__field">
-              <legend className="yours__label">What does your day look like?</legend>
-              <div className="day-tiles">
-                {DAYS.map((d) => (
-                  <button
-                    key={d.key}
-                    type="button"
-                    className="day-tile"
-                    aria-pressed={day === d.key}
-                    onClick={() => setDay(d.key)}
-                  >
-                    <span className="day-tile__icon" aria-hidden="true">
-                      <Icon name={d.icon} strokeWidth={1.8} />
-                    </span>
-                    <span className="day-tile__label">{d.label}</span>
-                    <span className="day-tile__blurb">{d.blurb}</span>
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset className="yours__field">
-              <legend className="yours__label">
-                What should your app show first? <span className="yours__hint">Pick any</span>
-              </legend>
-              <div className="chips">
-                {GOALS.map((g) => (
-                  <button
-                    key={g.key}
-                    type="button"
-                    className="chip"
-                    aria-pressed={goals.includes(g.key)}
-                    onClick={() => toggleGoal(g.key)}
-                  >
-                    {g.label}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-
-            <div className="yours__field">
-              <label className="yours__label" htmlFor={`${uid}-name`}>
-                What should Warble call you? <span className="yours__hint">Optional</span>
-              </label>
-              <input
-                id={`${uid}-name`}
-                className="yours__input"
-                type="text"
-                placeholder="Your first name"
-                autoComplete="given-name"
-                maxLength={24}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </div>
-
-            {personalised ? (
-              <button type="button" className="yours__forget" onClick={forget}>
-                Forget my answers
-              </button>
-            ) : null}
-          </Reveal>
-
-          <Reveal className="yours__stage" y={36} amount={0.2} delay={0.1}>
+          <Reveal className="yours__stage" y={36} amount={0.2}>
             {/* The band up close (studio render of the clasp), in its own wide framing; the phone
                 stands in the render's empty right third. */}
             <img
@@ -274,19 +200,16 @@ export default function MadeForYou() {
             />
             <PhonePreview />
           </Reveal>
-        </div>
 
-        <div className="yours__day">
-          <Reveal as="h3" className="yours__day-title t-mixed">
-            How it works through{' '}
-            <strong>
-              <Swap id={current.key}>{current.phrase}.</Swap>
-            </strong>
-          </Reveal>
-          <Reveal as="p" className="yours__day-lead" delay={0.06}>
-            Four moments from a day like yours, as your phone would show them.
-          </Reveal>
+          {/* Below the phone: a day as the app reports it, one notification at a time. */}
           <DayMoments day={day} />
+
+          {/* Answers saved on an earlier visit can still be cleared from this device. */}
+          {personalised ? (
+            <button type="button" className="yours__forget" onClick={forget}>
+              Forget my answers
+            </button>
+          ) : null}
         </div>
       </div>
     </section>

@@ -4,8 +4,8 @@ import { dayOrDefault } from '../../lib/you';
 
 /**
  * Four moments from a day like the visitor's, as the app would report them: all normal, the day
- * building up, the buzz up to nine minutes ahead, back to normal. Follows the day picked in
- * "Make it yours".
+ * building up, the buzz up to nine minutes ahead, back to normal. Shown below the phone in
+ * "Make it yours"; follows the visitor's saved day, or the default day.
  */
 export default function DayMoments({ day }) {
   const current = dayOrDefault(day);

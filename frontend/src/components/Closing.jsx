@@ -1,5 +1,7 @@
-import { useState, useRef, useCallback } from 'react';
-import cutout from '../assets/warble/band.png';
+// The back of the band: studio render 05 (orange strap), its sensor window and "Made in India" on
+// a light studio floor. A still photo: its floor fades into the card, as the Protect photo does.
+import back800 from '../assets/warble/closing-back-05-800.webp';
+import back1400 from '../assets/warble/closing-back-05-1400.webp';
 import Reveal from './Reveal';
 import { useContact } from './contact/context';
 import Sheen from './Sheen';
@@ -11,61 +13,28 @@ const DEFAULT_SUB = 'Continuous health monitoring and early alerts, on your wris
 
 export default function Closing() {
   const { openContact } = useContact();
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, tz: 0, scale: 1, active: false });
-  const cardRef = useRef(null);
   const { displayName, day } = useYou();
   const title = displayName ? `${displayName}, your Warble AI is ready.` : 'Get Warble AI';
   const sub = DAY_BY_KEY[day]?.closing ?? DEFAULT_SUB;
 
-  const handleMouseMove = useCallback((e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const px = (x / rect.width) * 2 - 1; // -1 to 1
-    const py = (y / rect.height) * 2 - 1; // -1 to 1
-    setTilt({
-      rx: -(py * 14), // dynamic 3D pitch
-      ry: px * 16,    // dynamic 3D yaw
-      tz: 70,
-      scale: 1.2,
-      active: true,
-    });
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    setTilt({ rx: 0, ry: 0, tz: 0, scale: 1, active: false });
-  }, []);
-
   return (
     <section id="meet" className="closing" data-theme="light" aria-labelledby="meet-title">
       <Reveal y={56} amount={0.2} className="wrap-wide">
-        <div
-          ref={cardRef}
-          className="closing__card"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-        >
+        <div className="closing__card">
           <span className="closing__shine" aria-hidden="true">
             <Sheen delay={0.3} amount={0.5} />
           </span>
-          <div className="closing__visual" aria-hidden="true">
-            <span className="closing__halo" />
+          <div className="closing__visual">
             <img
-              src={cutout}
-              width="372"
-              height="562"
-              alt="Warble AI watch band"
+              className="closing__photo"
+              src={back1400}
+              srcSet={`${back800} 800w, ${back1400} 1400w`}
+              sizes="(min-width: 1024px) 720px, 150vw"
+              width="1400"
+              height="788"
+              alt="The back of Warble AI: its sensor window for heart rate, SpO2, skin temperature and EDA, marked Made in India"
               loading="lazy"
               decoding="async"
-              style={
-                tilt.active
-                  ? {
-                      transform: `perspective(1000px) scale(${tilt.scale}) translateZ(${tilt.tz}px) translateY(-16px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`,
-                      zIndex: 10,
-                    }
-                  : undefined
-              }
             />
           </div>
           <div className="closing__copy">

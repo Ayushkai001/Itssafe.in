@@ -281,39 +281,37 @@
     transform: scale(1.05);
   }
 
-  /* Protect Card: Authentic Warble AI Health Band hardware render with 3D tilt */
-  .promise-media--protect {
-    height: 60%;
-    max-height: 290px;
-    top: 5%;
-    bottom: auto;
-    object-fit: contain;
-    object-position: center center;
-    mix-blend-mode: normal;
-    opacity: 0.98;
-    transform: scale(var(--tilt-scale, 1.15));
-    transform-origin: center center;
-    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 40px rgba(255, 106, 26, 0.4));
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .promise-card[data-active="true"] .promise-media--protect {
-    opacity: 1;
-    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 52px rgba(255, 106, 26, 0.52));
-  }
-
-  .promise-card--protect:hover .promise-media--protect {
-    opacity: 1;
-    filter:
-      drop-shadow(0 32px 65px rgba(0, 0, 0, 0.95))
-      drop-shadow(0 0 75px rgba(255, 106, 26, 0.75))
-      drop-shadow(0 0 25px rgba(255, 150, 40, 0.9))
-      brightness(1.12) contrast(1.06);
+  /* Protect Card: studio render 10, upright on its own floor. Static: no tilt, scale or fade on
+     hover or when the card becomes active. Like the Prevent photo it runs to the card's edges and
+     its floor fades into the card; unlike it, it keeps full colour, so the orange band reads.
+     Phones: across the top, fading out downwards before the caption. */
+  .promise-photo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 52%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 38%;
+    /* Dims the light studio floor so it sits in the dark card. */
+    filter: brightness(0.8) contrast(1.06);
+    mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+    pointer-events: none;
   }
 
   .promise-card[data-active="true"] .promise-card__aura {
     opacity: 0.95;
     transform: scale(1.1);
+  }
+
+  /* Protect stays static: its glow doesn't swell or fade when the card becomes active. */
+  .promise-card--protect .promise-card__aura,
+  .promise-card--protect[data-active="true"] .promise-card__aura {
+    opacity: 0.95;
+    transform: none;
+    transition: none;
   }
 
   /* ── Interactive Progress Controls (Highlights style) ───────────────── */
@@ -556,57 +554,41 @@
       right: -10%;
     }
 
-    /* Protect Card on Desktop: Warble Health Band with interactive 3D tilt & balanced center spacing */
-    .promise-card--protect {
-      perspective: 1200px;
-    }
-
+    /* Protect Card on Desktop: the photo on the left, the caption on the right. */
     .promise-card--protect .promise-card__caption {
       max-width: 480px;
       margin-left: auto;
       margin-right: 0;
     }
 
-    .promise-media--protect {
-      left: 6%;
-      right: auto;
-      top: 50%;
-      width: 36%;
-      height: 92%;
-      max-width: 400px;
-      object-fit: contain;
-      object-position: center center;
-      mix-blend-mode: normal;
-      opacity: 0.98;
-      mask-image: none;
-      -webkit-mask-image: none;
-      perspective: 1000px;
-      transform-style: preserve-3d;
-      transform-origin: center center;
-      transform: perspective(1000px) translateY(-50%) scale(var(--tilt-scale, 1.15)) translateZ(var(--tilt-tz, 0px)) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
-      filter: drop-shadow(0 22px 48px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 55px rgba(255, 106, 26, 0.45));
-      transition:
-        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform, filter;
+    /* Full height down the left of the card, fading out to the right before the caption, as the
+       Prevent photo does, and softly at the top and bottom too, so the strap's ends dissolve into
+       the card instead of being cut off at its edges. */
+    .promise-photo {
+      width: 46%;
+      height: 100%;
+      object-position: center 40%;
+      -webkit-mask-image:
+        linear-gradient(to right, black 55%, transparent 96%),
+        linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, black 55%, transparent 96%),
+        linear-gradient(to bottom, transparent, black 16%, black 84%, transparent);
+      mask-composite: intersect;
     }
 
-    .promise-card[data-active="true"] .promise-media--protect {
-      opacity: 1;
-    }
-
-    .promise-card--protect:hover .promise-media--protect {
-      opacity: 1;
-      filter:
-        drop-shadow(0 35px 70px rgba(0, 0, 0, 0.95))
-        drop-shadow(0 0 75px rgba(255, 106, 26, 0.75))
-        drop-shadow(0 0 25px rgba(255, 150, 40, 0.9))
-        brightness(1.12) contrast(1.06);
-    }
-
+    /* The glow sits where the photo fades out, warming the join between floor and card. */
     .promise-card--protect .promise-card__aura {
       left: -4%;
       right: auto;
+    }
+
+    /* Protect stays static: its glow doesn't swell when the card becomes active. */
+    .promise-card--protect .promise-card__aura,
+    .promise-card--protect[data-active="true"] .promise-card__aura {
+      transform: translateY(-50%);
+      transition: none;
     }
 
     .promise-card__aura {
@@ -632,11 +614,6 @@
       max-width: 490px;
       margin-right: 0;
     }
-
-    .promise-card--protect .promise-media--protect {
-      left: 7%;
-      width: 35%;
-    }
   }
 
   @media (min-width: 1280px) {
@@ -649,11 +626,6 @@
     .promise-card--protect .promise-card__caption {
       max-width: 500px;
       margin-right: 0;
-    }
-
-    .promise-card--protect .promise-media--protect {
-      left: 8%;
-      width: 34%;
     }
 
     .promise__track {

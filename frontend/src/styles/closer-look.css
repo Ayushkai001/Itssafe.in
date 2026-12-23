@@ -29,6 +29,13 @@
   .cl__media {
     position: relative;
     aspect-ratio: 1 / 0.92;
+    /* A size container, so the water photo can be fitted inside it at its own shape. */
+    container-type: size;
+    /* Water photo: its share of the stage, and its size (1920 × 1392) fitted within that share.
+       Unregistered, so the cq units resolve on the children, against this container. */
+    --water-fill: 0.88;
+    --water-w: min(calc(var(--water-fill) * 100cqw), calc(var(--water-fill) * 100cqh * 1920 / 1392));
+    --water-h: calc(var(--water-w) * 1392 / 1920);
   }
 
   /* Soft light pooled behind whichever detail is showing. */
@@ -71,6 +78,75 @@
 
   .cl__img--splash {
     padding: 8% 14%;
+  }
+
+  /* Water resistance: the studio photo as a framed print, centred in the stage with room around
+     it, sized like the other details rather than filling the stage edge to edge. */
+  .cl__img--water {
+    width: var(--water-w);
+    height: var(--water-h);
+    margin: auto;
+    padding: 0;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow:
+      0 0 0 1px rgb(17 21 29 / 0.06),
+      0 34px 60px -32px rgb(17 21 29 / 0.5);
+  }
+
+  /* Waterproof · Spark-proof, in the photo's bottom-left corner. */
+  .cl__badges {
+    position: absolute;
+    left: calc((100cqw - var(--water-w)) / 2 + 14px);
+    bottom: calc((100cqh - var(--water-h)) / 2 + 14px);
+    max-width: calc(var(--water-w) - 28px);
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    opacity: 0;
+    translate: 0 8px;
+    pointer-events: none;
+    transition:
+      opacity 0.5s var(--ease-apple),
+      translate 0.7s var(--ease-apple);
+  }
+
+  .cl__badges[data-active="true"] {
+    opacity: 1;
+    translate: none;
+    transition-delay: 0.25s;
+  }
+
+  .cl__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px 8px 11px;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: rgb(18 18 20 / 0.62);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 6px 18px rgb(0 0 0 / 0.18);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .cl__badge svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
   }
 
   .cl__img--sensor {
@@ -187,6 +263,17 @@
   }
 
   @media (max-width: 767px) {
+    .cl__badge {
+      gap: 6px;
+      padding: 6px 12px 6px 9px;
+      font-size: 12px;
+    }
+
+    .cl__badge svg {
+      width: 15px;
+      height: 15px;
+    }
+
     .cl-phone {
       width: min(250px, 74%);
     }
@@ -332,6 +419,7 @@
 
     .cl__media {
       aspect-ratio: 16 / 10;
+      --water-fill: 0.8;
     }
 
     .cl__pills {
@@ -352,6 +440,7 @@
     .cl__media {
       aspect-ratio: auto;
       height: 100%;
+      --water-fill: 0.76;
     }
 
     .cl__pills {

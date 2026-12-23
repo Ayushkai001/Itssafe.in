@@ -1,11 +1,16 @@
 import { useMemo, useState } from 'react';
-import splash from '../assets/warble/splash-band.png';
+// Studio render 11: the band on a light surface, with more floor and background added above
+// and below (extended locally) so the band sits with room around it rather than edge to edge.
+import band800 from '../assets/warble/closer-band-11-800.webp';
+import band1280 from '../assets/warble/closer-band-11-1280.webp';
+import band1920 from '../assets/warble/closer-band-11-1920.webp';
 import sensorImg from '../assets/warble/sensor.png';
 import Physiology from '../assets/warble/physiology.png';
 import { useViewer3D } from './viewer3d/context';
 import { useYou } from './you/context';
 import Reveal from './Reveal';
 import AppNotice from './you/AppNotice';
+import Icon from './Icons';
 import { useNow } from './you/useNow';
 import { keepCompounds } from '../lib/text';
 import { dayOrDefault } from '../lib/you';
@@ -44,9 +49,21 @@ const ITEMS = [
     id: 'water',
     label: 'Water resistance',
     text: 'Light enough to forget you’re wearing it, tough enough to trust. Water-resistant, built for the moments that push back.',
-    img: { src: splash, w: 600, h: 623 },
-    fit: 'splash',
-    alt: 'Warble AI splashing into water',
+    img: {
+      src: band1280,
+      srcSet: `${band800} 800w, ${band1280} 1280w, ${band1920} 1920w`,
+      // A framed print about three-quarters of the stage wide (see .cl__img--water).
+      sizes: '(min-width: 1024px) 660px, (min-width: 768px) 70vw, 85vw',
+      w: 1920,
+      h: 1392,
+    },
+    fit: 'water',
+    alt: 'Warble AI on a light surface',
+    // Shown in the photo's bottom-left corner.
+    badges: [
+      { icon: 'droplet', label: 'Waterproof' },
+      { icon: 'shieldBolt', label: 'Spark-proof' },
+    ],
     goals: [],
     days: ['outdoor', 'sport'],
   },
@@ -162,7 +179,7 @@ export default function CloserLook() {
                   data-active={i === active}
                   src={it.img.src}
                   srcSet={it.img.srcSet}
-                  sizes="(min-width: 1024px) 760px, 90vw"
+                  sizes={it.img.sizes ?? '(min-width: 1024px) 760px, 90vw'}
                   width={it.img.w}
                   height={it.img.h}
                   alt={i === active ? it.alt : ''}
@@ -171,6 +188,19 @@ export default function CloserLook() {
                   decoding="async"
                 />
               ),
+            )}
+            {items.map(
+              (it, i) =>
+                it.badges && (
+                  <ul key={`${it.id}-badges`} className="cl__badges" data-active={i === active} aria-hidden={i !== active}>
+                    {it.badges.map((b) => (
+                      <li key={b.label} className="cl__badge">
+                        <Icon name={b.icon} strokeWidth={1.8} />
+                        {b.label}
+                      </li>
+                    ))}
+                  </ul>
+                ),
             )}
           </div>
 

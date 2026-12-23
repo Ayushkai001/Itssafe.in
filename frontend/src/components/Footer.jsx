@@ -1,4 +1,5 @@
-import logo from '../assets/brand/itssafe-logo.webp';
+// The white lotus, as in the dark top bar: the full-colour logo's dark lettering vanishes on navy.
+import logo from '../assets/brand/logo2.png';
 import { useContact } from './contact/context';
 import { scrollToId } from '../lib/motion';
 
@@ -21,7 +22,7 @@ const COLUMNS = [
       ['Our focus area', '#company'],
       ['Mission and vision', '#mission'],
       ['Our promise', '#promise'],
-      ['Founding team', '#team'],
+      ['Founders', '#team'],
     ],
   },
   {
@@ -48,10 +49,10 @@ export default function Footer() {
       <div className="wrap-text">
         <div className="footer__brand">
           <span className="footer__logo">
-            <img src={logo} alt="" width="120" height="123" loading="lazy" decoding="async" />
+            <img src={logo} alt="" width="539" height="463" loading="lazy" decoding="async" />
           </span>
           <p>
-            <strong>Warble AI</strong> by ITsSafe Solutions .The Machine Conscious Health Band.
+            <strong>Warble AI</strong> by ItsSafe Solutions. The Machine Conscious Health Band.
           </p>
         </div>
 
@@ -85,8 +86,7 @@ export default function Footer() {
 
         <div className="footer__legal">
           <p>
-            Copyright © {YEAR} ITSSAFE Solutions Private Limited. All rights reserved. All technologies are patented and
-            developed in India.
+            Copyright © {YEAR} ItsSafe Solutions Private Limited. All rights reserved.
           </p>
           <p className="footer__locale">India</p>
         </div>

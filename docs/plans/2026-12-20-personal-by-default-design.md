@@ -18,15 +18,19 @@ industrial workforces.
 1. **Default copy speaks to the wearer.** Closer look pills and the hero line. Made in India
    (Inside), Our promise and Company were later restored, at the user's request (2026-12-22), to
    exactly what the live itssafe.in shows (commit 712ec8d2): copy, dark Our promise, teal
-   mission/vision cards. `theme.css` stops the deck theme at those three sections.
+   mission/vision cards. `theme.css` stops the deck theme at those three sections. Since then
+   (2026-12-22/23) Made in India is themed again, every section uses Montserrat, and the
+   mission/vision cards keep their original teal and green, with added shine (light rim, glass highlight, hover sweep).
 2. **The day's four moments** (`you/DayMoments.jsx`, `styles/day.css`), first a section of their
-   own, now sit inside "Make it yours" under the answers and the phone (2026-12-22): normal →
-   building → buzz alert up to nine minutes ahead → back to normal, shown as app notices. The day
-   tiles above are the only day picker.
+   own, then inside "Make it yours" under the answers and the phone (2026-12-22), were removed
+   from the page at the user's request (2026-12-23). Later the same day the user had them
+   replace the answers form: "Make it yours" is now the app phone on the clasp render with the
+   four moments and their app notifications below it.
 3. **Closer look, Predictive** shows that day's buzz alert on a phone lock screen instead of a
    stock AI graphic.
-4. **"Make it yours"** leads with one tap: four day tiles. "What should your app show first?"
-   comes next; the name is last and optional.
+4. **"Make it yours"** no longer asks anything (2026-12-23, at the user's request: the form was
+   replaced by the day's notifications). Pages use the default day; answers saved on an earlier
+   visit still apply and can be cleared with "Forget my answers".
 5. **Contact sheet** is for a person, not an organisation: name, email, phone, message. It greets
    the visitor by name and sends their page answers only if they tick the opt-in box.
 
@@ -39,10 +43,10 @@ The preview now uses the Warble AI app's own design and wording (warbleai.in,
 `warbleai-root/warble-ai-frontend`): its colours (navy, petrol, lime), Inter, the navy status
 card ("No fatigue expected in the next 9 minutes"), and reading tiles for fatigue risk (alert at
 85%), heart rate, oxygen (alert below 94%) and skin temperature, each against "own normal".
-"What should your app show first?" now lists those same readings. The lock-screen phone in
+The lock-screen phone in
 Closer look stays as it was, by request. Since 2026-12-22 the app sits in that same handset
 (`.cl-phone`), on the right of a wide black stage filled by the clasp render (`warble-clasp-*.webp`, from
-the studio renders); the answers form sits above as one wide card. The screen inside is unchanged.
+the studio renders); the day's notifications sit below it. The screen inside is unchanged.
 
 Both phones run on the visitor's own time: the app's one-hour forecast clock (`HourClock.jsx`,
 ported from `ForecastClock hour`) has its hand on the current minute with real time labels, and

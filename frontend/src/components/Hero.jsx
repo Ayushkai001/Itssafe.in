@@ -1,20 +1,30 @@
 import { useRef } from 'react';
 import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import band480 from '../assets/warble/hero-band-480.webp';
-import band800 from '../assets/warble/hero-band-800.webp';
+// Studio render 11, orange strap: the band on a light surface that suits the light page, with its
+// own light and shadow. Only empty surface is trimmed from the sides (x 245–1665 of 1920), so the
+// band fills more of the frame.
+import photo720 from '../assets/warble/hero-photo-11-orange-720.webp';
+import photo1040 from '../assets/warble/hero-photo-11-orange-1040.webp';
+import photo1420 from '../assets/warble/hero-photo-11-orange-1420.webp';
+import Icon from './Icons';
 import { useContact } from './contact/context';
 import { useViewer3D } from './viewer3d/context';
 import { useYou } from './you/context';
 import Swap from './you/Swap';
-import Honeycomb from './Honeycomb';
 import { DAY_BY_KEY } from '../lib/you';
 import { EASE, EASE_OUT } from '../lib/motion';
 
 const DEFAULT_SUB = 'Expert in physiological Sensing.';
 
+/** Shown in the photo's bottom-left corner. */
+const BADGES = [
+  { icon: 'droplet', label: 'Waterproof' },
+  { icon: 'flame', label: 'Fireproof' },
+];
+
 /**
- * The cover of the company pitch, brought to life: the name on the left, a glossy honeycomb on the
- * right with the band floating in its light. Greets a returning visitor by name.
+ * The name on the left, the studio photo of the band on the right. Greets a returning visitor by
+ * name.
  */
 export default function Hero() {
   const ref = useRef(null);
@@ -76,21 +86,27 @@ export default function Hero() {
       </m.div>
 
       <m.div className="hero__visual" style={reduce ? undefined : { y: visualY }}>
-        <Honeycomb />
-        <span className="hero__glow" aria-hidden="true" />
         <m.img
-          className="hero__band"
-          src={band800}
-          srcSet={`${band480} 480w, ${band800} 800w`}
-          sizes="(min-width: 1024px) 340px, 55vw"
-          width="800"
-          height="1130"
-          alt="Warble AI: the black module on its orange hexagonal-vent band"
+          className="hero__photo"
+          src={photo1040}
+          srcSet={`${photo720} 720w, ${photo1040} 1040w, ${photo1420} 1420w`}
+          sizes="(min-width: 2200px) 1200px, (min-width: 1024px) min(53vw, 1000px), 100vw"
+          width="1420"
+          height="1080"
+          alt="Warble AI: the black module with the ITSSAFE lotus on its orange vented band, on a light surface"
           fetchPriority="high"
-          initial={reduce ? false : { opacity: 0, y: 60, rotate: -8, scale: 0.92 }}
-          animate={{ opacity: 1, y: 0, rotate: -6, scale: 1 }}
-          transition={{ duration: 1.8, ease: EASE_OUT, delay: 0.35 }}
+          initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.6, ease: EASE_OUT, delay: 0.3 }}
         />
+        <m.ul className="hero__badges" {...rise(0.9)}>
+          {BADGES.map((b) => (
+            <li key={b.label} className="hero__badge">
+              <Icon name={b.icon} strokeWidth={1.8} />
+              {b.label}
+            </li>
+          ))}
+        </m.ul>
       </m.div>
     </section>
   );
